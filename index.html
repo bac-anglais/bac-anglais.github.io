@@ -82,6 +82,9 @@ textarea{width:100%;background:#0f1930;border:1px solid var(--line);color:var(--
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:#6c7c96;font-size:13px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#1b2942;border:1px solid var(--line);color:var(--txt);padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:88vw}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+.chip{background:#0f1930;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 12px;font-size:15px;cursor:pointer;margin:0 6px 8px 0}
+.chip.picked{background:#1b2b47;border-color:var(--brand)}
+.answer-line{min-height:52px;background:#0f1930;border:1px dashed var(--line);border-radius:12px;padding:10px;margin:8px 0}
 [hidden]{display:none !important}
 </style>
 </head>
@@ -99,6 +102,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:#
     <button class="tab" data-view="listen">Listening</button>
     <button class="tab" data-view="speak">Speaking</button>
     <button class="tab" data-view="words">Words</button>
+    <button class="tab" data-view="games">Games</button>
     <button class="tab" data-view="exam">Exam</button>
   </nav>
 </header>
@@ -149,6 +153,26 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:#
     <div class="hero"><h1>Words</h1><p>Spaced repetition with FSRS, the open scheduler behind modern flashcard apps.</p></div>
     <div id="words"></div>
     <div id="word-card"></div>
+  </section>
+
+  <section id="view-games" hidden>
+    <div class="hero"><h1>Games</h1><p>Two short games for a queue or a bus. Your best score is stored on this device only - nobody else plays here.</p></div>
+    <div class="card">
+      <h4>Rapid fire</h4>
+      <p class="muted">45 seconds. Vocabulary and grammar mixed. A wrong answer resets your streak.</p>
+      <div class="row"><div class="statbar" style="flex:1">
+        <div class="stat"><b id="rf-time">45</b><span>seconds left</span></div>
+        <div class="stat"><b id="rf-score">0</b><span>score</span></div>
+        <div class="stat"><b id="rf-streak">0</b><span>streak</span></div>
+        <div class="stat"><b id="rf-best">0</b><span>your best</span></div>
+      </div></div>
+      <div id="rf-play"><button class="btn" id="rf-start">Play rapid fire</button></div>
+    </div>
+    <div class="card">
+      <h4>Sentence builder</h4>
+      <p class="muted">Tap the words in the right order. No timer, no score, just the sentence.</p>
+      <div id="sb-play"><button class="btn" id="sb-start">Start</button></div>
+    </div>
   </section>
 
   <section id="view-exam" hidden>
