@@ -1,3 +1,4 @@
+/* build 3 - deploy refresh */
 /* BAC Anglais - a small offline study app. No account, no server: everything stays in this browser. */
 
 const KEY = 'bac-anglais-v1';
