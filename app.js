@@ -84,13 +84,14 @@ function toast(msg) {
 }
 
 /* ---------- navigation ---------- */
-const VIEWS = ['home', 'lessons', 'practice', 'listen', 'speak', 'words', 'exam'];
+const VIEWS = ['home', 'lessons', 'practice', 'listen', 'speak', 'words', 'games', 'exam'];
 function go(view) {
   VIEWS.forEach((v) => { const s = document.getElementById('view-' + v); if (s) s.hidden = v !== view; });
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
   window.scrollTo(0, 0);
   if (view === 'words') renderWords();
   if (view === 'home') renderHome();
+  if (view === 'games') renderGames();
   if (view === 'exam') renderExam();
 }
 
@@ -366,9 +367,140 @@ function wireInstall() {
 function boot() {
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => go(t.dataset.view)));
   document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => go(b.dataset.goto)));
-  renderLessons(); renderListen(); renderSpeak(); startQuiz(); renderHome(); wireInstall();
+  renderLessons(); renderListen(); renderSpeak(); startQuiz(); renderHome(); renderGames(); wireInstall();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   document.getElementById('year').textContent = new Date().getFullYear();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+/* ---------- games ---------- */
+const BEST_KEY = 'bac-anglais-best';
+let rf = { left: 45, score: 0, streak: 0, timer: null, lock: false, q: null };
+
+function best() { return parseInt(localStorage.getItem(BEST_KEY) || '0', 10); }
+
+function rfPickQuestion() {
+  if (Math.random() < 0.5) {
+    const q = QUIZ[Math.floor(Math.random() * QUIZ.length)];
+    const order = shuffle(q.o.map((t, i) => ({ t, i })));
+    return { prompt: q.q, opts: order.map((o) => o.t), ans: order.findIndex((o) => o.i === q.a), why: q.w };
+  }
+  const v = VOCAB[Math.floor(Math.random() * VOCAB.length)];
+  const wrong = shuffle(VOCAB.filter((x) => x.w !== v.w)).slice(0, 3).map((x) => x.d);
+  const opts = shuffle([v.d, ...wrong]);
+  return { prompt: 'What does "' + v.w + '" mean?', opts, ans: opts.indexOf(v.d), why: v.w + ': ' + v.d };
+}
+
+function renderGames() {
+  $('#rf-best').textContent = best();
+  const start = $('#rf-start');
+  const sb = $('#sb-start');
+  if (start) start.onclick = startRapid;
+  if (sb) sb.onclick = startSentence;
+}
+
+function startRapid() {
+  rf = { left: 45, score: 0, streak: 0, timer: null, lock: false, q: null };
+  $('#rf-score').textContent = '0';
+  $('#rf-streak').textContent = '0';
+  $('#rf-time').textContent = '45';
+  $('#rf-play').innerHTML = '<div id="rf-q"></div>';
+  clearInterval(rf.timer);
+  rf.timer = setInterval(() => {
+    rf.left--;
+    $('#rf-time').textContent = Math.max(0, rf.left);
+    if (rf.left <= 0) endRapid();
+  }, 1000);
+  nextRapid();
+}
+
+function nextRapid() {
+  if (rf.left <= 0) return;
+  rf.lock = false;
+  rf.q = rfPickQuestion();
+  const box = $('#rf-q');
+  if (!box) return;
+  box.innerHTML = `<p class="muted">${esc(rf.q.prompt)}</p><div class="opts">${rf.q.opts.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
+  box.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+    if (rf.lock) return;
+    rf.lock = true;
+    const k = parseInt(b.dataset.k, 10);
+    const right = k === rf.q.ans;
+    b.classList.add(right ? 'right' : 'wrong');
+    if (right) { rf.score++; rf.streak++; } else { rf.streak = 0; }
+    $('#rf-score').textContent = rf.score;
+    $('#rf-streak').textContent = rf.streak;
+    setTimeout(nextRapid, right ? 260 : 900);
+  }));
+}
+
+function endRapid() {
+  clearInterval(rf.timer);
+  const b = Math.max(best(), rf.score);
+  localStorage.setItem(BEST_KEY, String(b));
+  $('#rf-best').textContent = b;
+  $('#rf-play').innerHTML = `<div class="card" style="margin:0;background:#0f1930">
+    <h4>Time</h4><p>You scored <b>${rf.score}</b> with a best streak of <b>${rf.streak}</b>.</p>
+    <p class="muted">Your best on this device: ${b}. There are no other players and no leaderboard - it is only you against your own best.</p>
+    <button class="btn" id="rf-again">Play again</button></div>`;
+  $('#rf-again').addEventListener('click', startRapid);
+}
+
+const SENTENCES = [
+  'I have studied English for three years.',
+  'If I had more time, I would read more books in English.',
+  'The homework was given to us on Monday.',
+  'She told me she had already finished the project.',
+  'You should revise a little every day instead of everything at once.',
+  'The film was so boring that I fell asleep.',
+  'In my opinion, learning a language takes patience.',
+  'I am looking forward to the summer holidays.'
+];
+
+let sbState = null;
+
+function startSentence() {
+  const text = SENTENCES[Math.floor(Math.random() * SENTENCES.length)];
+  const words = text.split(' ');
+  sbState = { text, words, picked: [] };
+  const pool = shuffle(words.map((w, i) => ({ w, i })));
+  $('#sb-play').innerHTML = `<p class="muted">Build the sentence:</p>
+    <div class="answer-line" id="sb-answer"></div>
+    <div class="pool" id="sb-pool">${pool.map((p) => `<button class="chip" data-i="${p.i}">${esc(p.w)}</button>`).join('')}</div>
+    <div class="row-actions" style="margin-top:12px">
+      <button class="mini" id="sb-check">Check</button>
+      <button class="mini" id="sb-clear">Clear</button>
+      <button class="mini" id="sb-hint">Hear it</button>
+    </div>
+    <div id="sb-fb"></div>`;
+  const answer = $('#sb-answer');
+  const draw = () => {
+    answer.innerHTML = sbState.picked.length
+      ? sbState.picked.map((i) => `<button class="chip picked" data-r="${i}">${esc(words[i])}</button>`).join('')
+      : '<span class="muted">Tap words below</span>';
+    answer.querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => {
+      sbState.picked = sbState.picked.filter((x) => x !== parseInt(b.dataset.r, 10));
+      document.querySelectorAll(`#sb-pool [data-i="${b.dataset.r}"]`).forEach((p) => { p.disabled = false; p.style.opacity = 1; });
+      draw();
+    }));
+  };
+  draw();
+  document.querySelectorAll('#sb-pool .chip').forEach((b) => b.addEventListener('click', () => {
+    sbState.picked.push(parseInt(b.dataset.i, 10));
+    b.disabled = true; b.style.opacity = .35;
+    draw();
+  }));
+  $('#sb-clear').addEventListener('click', () => startSentence());
+  $('#sb-hint').addEventListener('click', () => speak(text, 0.9));
+  $('#sb-check').addEventListener('click', () => {
+    const made = sbState.picked.map((i) => words[i]).join(' ');
+    const fb = $('#sb-fb');
+    if (made === text) {
+      fb.innerHTML = `<p class="ok">Correct. That is the sentence.</p><button class="btn" id="sb-next">Another one</button>`;
+      $('#sb-next').addEventListener('click', startSentence);
+    } else {
+      fb.innerHTML = `<p class="no">Not yet. You wrote: ${esc(made)}</p>`;
+    }
+  });
+}
