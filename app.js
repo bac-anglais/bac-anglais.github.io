@@ -1,0 +1,374 @@
+/* BAC Anglais - a small offline study app. No account, no server: everything stays in this browser. */
+
+const KEY = 'bac-anglais-v1';
+const DAY = 86400000;
+
+let state = load();
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  const fresh = { v: {}, stats: { correct: 0, total: 0, days: [], exams: [] }, seeded: false };
+  return fresh;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function today() { return new Date().toISOString().slice(0, 10); }
+
+/* ---------- FSRS (open-source spaced repetition scheduler, FSRS-4.5 weights) ---------- */
+const W = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755];
+const DECAY = -0.5, FACTOR = 19 / 81, RETENTION = 0.9;
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+const initS = (g) => W[g - 1];
+const initD = (g) => clamp(W[4] - Math.exp(W[5] * (g - 1)) + 1, 1, 10);
+const retrievability = (t, s) => Math.pow(1 + FACTOR * t / Math.max(s, 0.1), DECAY);
+
+function nextD(d, g) { return clamp(W[7] * initD(4) + (1 - W[7]) * (d - W[6] * (g - 3)), 1, 10); }
+
+function nextS(d, s, r, g) {
+  if (g === 1) return W[11] * Math.pow(d, -W[12]) * (Math.pow(s + 1, W[13]) - 1) * Math.exp(W[14] * (1 - r));
+  const hard = g === 2 ? W[15] : 1;
+  const easy = g === 4 ? W[16] : 1;
+  return s * (1 + Math.exp(W[8]) * (11 - d) * Math.pow(s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * hard * easy);
+}
+
+function review(card, g, now) {
+  now = now || Date.now();
+  let s, d;
+  if (!card.reps) {
+    s = initS(g); d = initD(g);
+  } else {
+    const elapsed = Math.max(0, (now - card.last) / DAY);
+    const r = retrievability(elapsed, card.S);
+    d = nextD(card.D, g);
+    s = Math.max(0.1, nextS(card.D, card.S, r, g));
+  }
+  const interval = Math.max(1, Math.round(s / FACTOR * (Math.pow(RETENTION, 1 / DECAY) - 1)));
+  return {
+    S: s, D: d, reps: (card.reps || 0) + 1,
+    lapses: (card.lapses || 0) + (g === 1 ? 1 : 0),
+    last: now, due: now + interval * DAY, interval
+  };
+}
+
+function cardFor(id) {
+  if (!state.v[id]) state.v[id] = { S: 0, D: 0, reps: 0, lapses: 0, last: 0, due: 0 };
+  return state.v[id];
+}
+function dueCount() {
+  const now = Date.now();
+  return VOCAB.filter((v) => { const c = state.v[v.w]; return !c || !c.reps || c.due <= now; }).length;
+}
+
+/* ---------- helpers ---------- */
+const $ = (sel) => document.querySelector(sel);
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function speak(text, rate) {
+  if (!('speechSynthesis' in window)) { toast('This browser cannot read text aloud.'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB'; u.rate = rate || 0.95;
+  const voices = window.speechSynthesis.getVoices().filter((v) => /^en(-|_)/i.test(v.lang));
+  if (voices.length) u.voice = voices.find((v) => /GB|British/i.test(v.name + v.lang)) || voices[0];
+  window.speechSynthesis.speak(u);
+}
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ---------- navigation ---------- */
+const VIEWS = ['home', 'lessons', 'practice', 'listen', 'speak', 'words', 'exam'];
+function go(view) {
+  VIEWS.forEach((v) => { const s = document.getElementById('view-' + v); if (s) s.hidden = v !== view; });
+  document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+  window.scrollTo(0, 0);
+  if (view === 'words') renderWords();
+  if (view === 'home') renderHome();
+  if (view === 'exam') renderExam();
+}
+
+/* ---------- home ---------- */
+function renderHome() {
+  const due = dueCount();
+  const st = state.stats;
+  const acc = st.total ? Math.round((st.correct / st.total) * 100) : 0;
+  $('#due-count').textContent = due;
+  $('#home-stats').innerHTML = [
+    ['Words due now', due],
+    ['Exercises answered', st.total],
+    ['Correct so far', acc + '%'],
+    ['Days studied', st.days.length]
+  ].map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+}
+
+/* ---------- lessons ---------- */
+function renderLessons() {
+  const wrap = $('#lesson-list');
+  const units = [...new Set(LESSONS.map((l) => l.unit))];
+  wrap.innerHTML = '';
+  units.forEach((unit) => {
+    wrap.appendChild(el('h3', 'unit', unit));
+    LESSONS.filter((l) => l.unit === unit).forEach((l) => {
+      const card = el('article', 'card lesson');
+      card.innerHTML =
+        `<h4>${esc(l.title)}</h4><p class="muted">${l.minutes} min read</p>` +
+        l.body.map((p) => `<p>${p}</p>`).join('') +
+        `<div class="ex">${l.examples.map((e) => `<div class="ex-row"><span class="en">${esc(e.en)}</span><span class="note">${esc(e.note)}</span><button class="mini" data-say="${esc(e.en)}">Listen</button></div>`).join('')}</div>` +
+        `<p class="tip"><b>Tip:</b> ${esc(l.tip)}</p>`;
+      wrap.appendChild(card);
+    });
+  });
+  wrap.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => speak(b.dataset.say)));
+}
+
+/* ---------- practice ---------- */
+let quizState = { items: [], i: 0, score: 0, answered: false };
+
+function startQuiz() {
+  quizState = { items: shuffle(QUIZ).slice(0, 10), i: 0, score: 0, answered: false };
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const box = $('#quiz');
+  const q = quizState.items[quizState.i];
+  if (!q) {
+    box.innerHTML = `<div class="card"><h4>Session finished</h4><p>You scored <b>${quizState.score} / ${quizState.items.length}</b>.</p><button class="btn" id="again">Another set</button></div>`;
+    $('#again').addEventListener('click', startQuiz);
+    return;
+  }
+  quizState.answered = false;
+  box.innerHTML = `<div class="card"><p class="muted">${q.u} - question ${quizState.i + 1} of ${quizState.items.length}</p>
+    <h4>${esc(q.q)}</h4><div class="opts">${q.o.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>
+    <div id="fb" class="fb" hidden></div></div>`;
+  box.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => answer(parseInt(b.dataset.k, 10))));
+}
+
+function answer(k) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const q = quizState.items[quizState.i];
+  const right = k === q.a;
+  state.stats.total++; if (right) state.stats.correct++;
+  if (right) quizState.score++;
+  if (!state.stats.days.includes(today())) state.stats.days.push(today());
+  save();
+  document.querySelectorAll('#quiz .opt').forEach((b) => {
+    const kk = parseInt(b.dataset.k, 10);
+    if (kk === q.a) b.classList.add('right');
+    else if (kk === k) b.classList.add('wrong');
+    b.disabled = true;
+  });
+  const fb = $('#fb');
+  fb.hidden = false;
+  fb.innerHTML = `<p class="${right ? 'ok' : 'no'}">${right ? 'Correct.' : 'Not quite.'} ${esc(q.w)}</p>
+    <button class="btn" id="next-q">${quizState.i + 1 < quizState.items.length ? 'Next question' : 'See score'}</button>`;
+  $('#next-q').addEventListener('click', () => { quizState.i++; renderQuiz(); });
+}
+
+/* ---------- listening ---------- */
+function renderListen() {
+  const box = $('#listen');
+  box.innerHTML = LISTEN.map((l, i) => `<div class="card row"><div><p class="muted">Sentence ${i + 1}</p>
+    <p class="hidden-text" id="lt-${l.id}" hidden>${esc(l.text)}</p></div>
+    <div class="row-actions"><button class="btn small" data-play="${l.id}">Play</button>
+    <button class="mini" data-slow="${l.id}">Slow</button>
+    <button class="mini" data-show="${l.id}">Show text</button></div></div>`).join('');
+  box.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', () => {
+    const item = LISTEN.find((x) => x.id === b.dataset.play); speak(item.text);
+  }));
+  box.querySelectorAll('[data-slow]').forEach((b) => b.addEventListener('click', () => {
+    const item = LISTEN.find((x) => x.id === b.dataset.slow); speak(item.text, 0.7);
+  }));
+  box.querySelectorAll('[data-show]').forEach((b) => b.addEventListener('click', () => {
+    const p = document.getElementById('lt-' + b.dataset.show); p.hidden = !p.hidden;
+    b.textContent = p.hidden ? 'Show text' : 'Hide text';
+  }));
+}
+
+/* ---------- speaking ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function renderSpeak() {
+  const box = $('#speak');
+  if (!SR) {
+    box.innerHTML = `<div class="card"><h4>Pronunciation practice needs Chrome</h4>
+      <p>The microphone recognition this uses is not available in this browser. Chrome on Android or on a computer supports it. Everything else on this site still works.</p></div>`;
+    return;
+  }
+  box.innerHTML = `<p class="muted">Listen to the sentence, then say it. The browser listens and marks the words it heard.</p>` +
+    SPEAK.map((s) => `<div class="card" id="sp-${s.id}">
+      <p class="target">${esc(s.text)}</p>
+      <div class="row-actions"><button class="mini" data-model="${s.id}">Hear it</button>
+      <button class="btn small" data-rec="${s.id}">Say it</button></div>
+      <div class="result" id="res-${s.id}"></div></div>`).join('');
+  box.querySelectorAll('[data-model]').forEach((b) => b.addEventListener('click', () => {
+    speak(SPEAK.find((x) => x.id === b.dataset.model).text, 0.9);
+  }));
+  box.querySelectorAll('[data-rec]').forEach((b) => b.addEventListener('click', () => record(b.dataset.rec, b)));
+}
+
+function normalise(text) {
+  return text.toLowerCase().replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+}
+
+function record(id, btn) {
+  const item = SPEAK.find((x) => x.id === id);
+  const out = document.getElementById('res-' + id);
+  const rec = new SR();
+  rec.lang = 'en-GB'; rec.interimResults = false; rec.maxAlternatives = 1;
+  btn.disabled = true; btn.textContent = 'Listening...';
+  out.innerHTML = '<p class="muted">Speak now.</p>';
+  let done = false;
+  const finish = () => { if (!done) { done = true; btn.disabled = false; btn.textContent = 'Say it'; } };
+  rec.onresult = (ev) => {
+    const said = ev.results[0][0].transcript;
+    const target = normalise(item.text), heard = normalise(said);
+    const hits = target.map((w) => heard.includes(w));
+    const score = Math.round((hits.filter(Boolean).length / target.length) * 100);
+    out.innerHTML = `<p class="muted">You said: ${esc(said)}</p>
+      <p class="words">${item.text.split(/\s+/).map((w, k) => `<span class="${hits[k] ? 'hit' : 'miss'}">${esc(w)}</span>`).join(' ')}</p>
+      <p class="${score >= 80 ? 'ok' : 'no'}">${score}% of the words were recognised.${score >= 80 ? ' Clear.' : ' Green words were heard, red ones were not.'}</p>`;
+    finish();
+  };
+  rec.onerror = (e) => { out.innerHTML = `<p class="no">The microphone did not give a result (${esc(e.error)}). Allow microphone access and try again.</p>`; finish(); };
+  rec.onend = finish;
+  try { rec.start(); } catch (e) { out.innerHTML = '<p class="no">Could not start the microphone.</p>'; finish(); }
+}
+
+/* ---------- words (FSRS) ---------- */
+let wordSession = null;
+
+function seedCards() {
+  if (state.seeded) return;
+  VOCAB.forEach((v) => { if (!state.v[v.w]) state.v[v.w] = { S: 0, D: 0, reps: 0, lapses: 0, last: 0, due: 0 }; });
+  state.seeded = true; save();
+}
+
+function pickCard() {
+  const now = Date.now();
+  const due = VOCAB.filter((v) => { const c = state.v[v.w]; return !c || !c.reps || c.due <= now; });
+  if (!due.length) return null;
+  const fresh = due.filter((v) => !state.v[v.w].reps);
+  return (fresh.length ? fresh : due)[Math.floor(Math.random() * (fresh.length ? fresh.length : due.length))];
+}
+
+function renderWords() {
+  seedCards();
+  const box = $('#words');
+  const due = dueCount();
+  const learned = VOCAB.filter((v) => state.v[v.w] && state.v[v.w].reps).length;
+  box.innerHTML = `<div class="card"><div class="statbar">
+      <div class="stat"><b>${due}</b><span>due now</span></div>
+      <div class="stat"><b>${learned}</b><span>in the schedule</span></div>
+      <div class="stat"><b>${VOCAB.length}</b><span>words in the deck</span></div>
+    </div><p class="muted">The scheduler is FSRS: it estimates when you would forget each word and brings it back just before that. Rate honestly, the timing depends on it.</p>
+    <button class="btn" id="start-words">${due ? 'Review now' : 'Nothing due - review anyway'}</button></div><div id="word-card"></div>`;
+  $('#start-words').addEventListener('click', () => { wordSession = true; nextWord(); });
+}
+
+function nextWord() {
+  const box = $('#word-card');
+  let v = pickCard();
+  if (!v) { box.innerHTML = `<div class="card"><h4>All caught up</h4><p>Every word in the deck is scheduled for later. Come back tomorrow.</p></div>`; return; }
+  const c = state.v[v.w];
+  box.innerHTML = `<div class="card wordcard">
+    <p class="muted">${v.pos}</p>
+    <h3 class="word">${esc(v.w)}</h3>
+    <button class="btn" id="reveal">Show meaning</button>
+    <div id="answer" hidden>
+      <p class="def">${esc(v.d)}</p>
+      <p class="ex-en">${esc(v.e)}</p>
+      <div class="row-actions"><button class="mini" data-say="${esc(v.e)}">Hear the example</button></div>
+      <p class="muted">How did that feel?</p>
+      <div class="rates">
+        <button class="rate r1" data-g="1">Again</button>
+        <button class="rate r2" data-g="2">Hard</button>
+        <button class="rate r3" data-g="3">Good</button>
+        <button class="rate r4" data-g="4">Easy</button>
+      </div>
+      <p class="muted" id="nextint"></p>
+    </div></div>`;
+  $('#reveal').addEventListener('click', () => {
+    $('#answer').hidden = false; $('#reveal').hidden = true;
+    const base = state.v[v.w];
+    const preview = [1, 2, 3, 4].map((g) => {
+      const r = review(base.reps ? base : { S: 0, D: 0, reps: 0 }, g);
+      return r.interval + 'd';
+    });
+    $('#nextint').textContent = 'Next review: Again ' + preview[0] + ', Hard ' + preview[1] + ', Good ' + preview[2] + ', Easy ' + preview[3];
+    box.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => speak(b.dataset.say)));
+  });
+  box.querySelectorAll('.rate').forEach((b) => b.addEventListener('click', () => {
+    state.v[v.w] = review(state.v[v.w], parseInt(b.dataset.g, 10));
+    save(); nextWord();
+  }));
+}
+
+/* ---------- exam ---------- */
+function renderExam() {
+  const box = $('#exam');
+  const ex = EXAM;
+  box.innerHTML = `<div class="card"><h4>${esc(ex.title)}</h4>
+    <p class="muted">${ex.minutes} minutes - original practice, written for this site</p>
+    <button class="mini" id="read-passage">Hear the passage</button></div>
+    <div class="card passage">${ex.passage.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+    <div class="card"><h4>Comprehension</h4><div id="exam-q"></div></div>
+    <div class="card"><h4>Writing</h4><p>${esc(ex.writing.prompt)}</p>
+      <ul class="tips">${ex.writing.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      <textarea id="draft" rows="8" placeholder="Write your article here. It stays in this browser."></textarea>
+      <p class="muted"><span id="wc">0</span> words</p></div>`;
+  $('#read-passage').addEventListener('click', () => speak(ex.passage.join(' '), 0.95));
+  const qbox = $('#exam-q');
+  qbox.innerHTML = ex.questions.map((q, i) => `<div class="examq" data-i="${i}"><p><b>${i + 1}.</b> ${esc(q.q)}</p>
+    <div class="opts">${q.o.map((o, k) => `<button class="opt" data-q="${i}" data-k="${k}">${esc(o)}</button>`).join('')}</div>
+    <div class="fb" id="efb-${i}" hidden></div></div>`).join('');
+  qbox.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+    const i = parseInt(b.dataset.q, 10), k = parseInt(b.dataset.k, 10);
+    const q = ex.questions[i];
+    qbox.querySelectorAll(`[data-q="${i}"]`).forEach((x) => {
+      const kk = parseInt(x.dataset.k, 10);
+      if (kk === q.a) x.classList.add('right'); else if (kk === k) x.classList.add('wrong');
+      x.disabled = true;
+    });
+    const fb = document.getElementById('efb-' + i);
+    fb.hidden = false; fb.innerHTML = `<p class="${k === q.a ? 'ok' : 'no'}">${esc(q.w)}</p>`;
+  }));
+  const draft = $('#draft');
+  draft.value = localStorage.getItem('bac-draft') || '';
+  const count = () => { $('#wc').textContent = draft.value.trim() ? draft.value.trim().split(/\s+/).length : 0; };
+  count();
+  draft.addEventListener('input', () => { localStorage.setItem('bac-draft', draft.value); count(); });
+}
+
+/* ---------- install + boot ---------- */
+let installEvent = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); installEvent = e;
+  const b = $('#install'); if (b) b.hidden = false;
+});
+function wireInstall() {
+  const b = $('#install');
+  if (!b) return;
+  b.addEventListener('click', async () => {
+    if (!installEvent) { toast('Open the browser menu and choose "Add to Home screen".'); return; }
+    installEvent.prompt(); await installEvent.userChoice; installEvent = null; b.hidden = true;
+  });
+}
+
+function boot() {
+  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => go(t.dataset.view)));
+  document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => go(b.dataset.goto)));
+  renderLessons(); renderListen(); renderSpeak(); startQuiz(); renderHome(); wireInstall();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  document.getElementById('year').textContent = new Date().getFullYear();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
