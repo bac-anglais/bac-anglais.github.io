@@ -16,6 +16,7 @@ const DECK = (function () {
 function arGloss(w) { return (typeof AR_GLOSS !== 'undefined' && AR_GLOSS[w]) ? AR_GLOSS[w] : ''; }
 function showAr() { return state.ar !== false; }
 function arWhy(q) {
+  if (q && q.arw) return q.arw;
   return (typeof AR_WHY !== 'undefined' && AR_WHY[q.q]) ? AR_WHY[q.q] : '';
 }
 function arUnitWhy(id, i) {
