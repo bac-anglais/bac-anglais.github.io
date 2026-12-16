@@ -630,7 +630,17 @@ function boot() {
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => go(t.dataset.view)));
   document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => go(b.dataset.goto)));
   renderLessons(); renderUnits(); renderListen(); renderSpeak(); startQuiz(); renderHome(); renderGames(); wireInstall();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloaded) return;
+      reloaded = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((reg) => {
+      if (reg) reg.update().catch(() => {});
+    }).catch(() => {});
+  }
   document.getElementById('year').textContent = new Date().getFullYear();
   applyTheme();
   const tb = document.getElementById('theme');
