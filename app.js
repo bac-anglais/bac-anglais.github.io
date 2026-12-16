@@ -31,7 +31,7 @@ function arAudio(id) {
   return (showAr() && typeof AR_AUDIO !== 'undefined' && AR_AUDIO[id]) ? AR_AUDIO[id] : '';
 }
 function arUnit(id) { return (typeof AR_UNITS !== 'undefined' && AR_UNITS[id]) ? AR_UNITS[id] : null; }
-function arLine(html) { return `<div class="ar-line">${html}</div>`; }
+function arLine(html) { return `<span class="ar-line">${html}</span>`; }
 function arExam(title, i) {
   return (typeof AR_EXAMS !== 'undefined' && AR_EXAMS[title] && AR_EXAMS[title][i]) ? AR_EXAMS[title][i] : '';
 }
