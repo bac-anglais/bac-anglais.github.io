@@ -1,7 +1,7 @@
 /* Offline shell for BAC Anglais.
    Strategy: network first, cache as the fallback. A student with a connection always
    gets the newest files; without one, the cached shell opens the whole app. */
-var CACHE = 'bac-anglais-v5';
+var CACHE = 'bac-anglais-v6';
 var ASSETS = ['/', '/index.html', '/app.js', '/data.js', '/units.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png'];
 
 self.addEventListener('install', function (event) {
