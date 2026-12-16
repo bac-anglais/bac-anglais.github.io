@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0b1220">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <style>
 :root{
   color-scheme:dark;
@@ -85,6 +86,11 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:#
 .chip{background:#0f1930;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 12px;font-size:15px;cursor:pointer;margin:0 6px 8px 0}
 .chip.picked{background:#1b2b47;border-color:var(--brand)}
 .answer-line{min-height:52px;background:#0f1930;border:1px dashed var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.unit-n{font-size:12.5px;letter-spacing:.9px;text-transform:uppercase;color:#7f92b1;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.unit-n .sem{background:#0f1930;border:1px solid var(--line);border-radius:999px;padding:2px 9px;letter-spacing:.4px;color:#9fb2d0;font-size:11.5px}
+.examq{padding:14px 0;border-top:1px solid var(--line)}
+.examq:first-child{border-top:0;padding-top:0}
+.examq:last-child{padding-bottom:0}
 [hidden]{display:none !important}
 </style>
 </head>
@@ -97,6 +103,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:#
   </div>
   <nav class="tabs">
     <button class="tab active" data-view="home">Home</button>
+    <button class="tab" data-view="units">Units</button>
     <button class="tab" data-view="lessons">Lessons</button>
     <button class="tab" data-view="practice">Practice</button>
     <button class="tab" data-view="listen">Listening</button>
@@ -114,7 +121,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:#
       <h1>English revision built around the baccalaureate.</h1>
       <p>Lessons by unit, exercises corrected the moment you answer, listening you can hear as often as you like, pronunciation you can check with your own voice, and vocabulary that comes back exactly when you are about to forget it.</p>
       <div class="row-actions">
-        <button class="btn" data-goto="lessons">Start with a lesson</button>
+        <button class="btn" data-goto="units">Start with Unit 1</button>
         <button class="btn ghost" data-goto="words">Review <span id="due-count">0</span> words</button>
       </div>
     </div>
@@ -125,8 +132,17 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:#
     </div>
     <div class="card">
       <h4>What is here now</h4>
-      <p class="muted">Eight lessons across grammar, vocabulary and functions, twenty exercises, a listening set, ten sentences for pronunciation, a deck of thirty-six words on the FSRS scheduler and one original practice paper. More lessons and papers are being added.</p>
+      <p class="muted">All ten units of the second year syllabus, each with a reading and comprehension questions, vocabulary that goes into the spaced repetition deck, a grammar point, a function and a writing task. Plus a bank of practice questions with an explanation for every answer, a listening set, pronunciation practice and one original exam paper.</p>
     </div>
+  </section>
+
+  <section id="view-units" hidden>
+    <div class="hero"><h1>Units</h1><p>The ten themes of the second year baccalaureate, in the order they are taught.</p></div>
+    <div id="unit-list"></div>
+  </section>
+
+  <section id="view-unit" hidden>
+    <div id="unit-body"></div>
   </section>
 
   <section id="view-lessons" hidden>
@@ -135,7 +151,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:#
   </section>
 
   <section id="view-practice" hidden>
-    <div class="hero"><h1>Practice</h1><p>Ten questions a set, corrected instantly, with the reason.</p></div>
+    <div class="hero"><h1>Practice</h1><p>Ten questions a set, drawn from the whole bank, corrected instantly with the reason.</p></div>
     <div id="quiz"></div>
   </section>
 
@@ -187,7 +203,8 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:#
 
 <div id="toast"></div>
 <script src="/data.js"></script>
+<script src="/units.js"></script>
 <script src="/app.js"></script>
-<!-- build 3 -->
+<!-- build 4 -->
 </body>
 </html>

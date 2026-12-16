@@ -7,29 +7,31 @@ No account, no server, no tracking. Progress is stored in the browser's own stor
 
 ## What is here
 
-- **Lessons** - grammar, vocabulary and functions, with every example readable aloud by the browser.
-- **Practice** - ten-question sets, corrected the moment you answer, with the reason.
+- **Units** - the ten themes of the second year baccalaureate English syllabus, in the order they are taught: the gifts of youth, humour, formal/informal/non-formal education, sustainable development, women and power, cultural values, citizenship, international organisations, advances in science and technology, brain drain. Each unit has an original reading with comprehension questions, twelve vocabulary items that enter the spaced repetition deck, a grammar point, a language function, a writing task with useful language, and its own practice set.
+- **Lessons** - short grammar, vocabulary and functions lessons, with every example readable aloud.
+- **Practice** - ten questions a set from a bank of about 140, corrected the moment you answer, with the reason.
 - **Listening** - the browser's speech synthesis reads each sentence; slow mode and text reveal.
-- **Speaking** - speech recognition compares what the student says with the target sentence and marks the words it heard.
-- **Words** - a 36-word deck scheduled with FSRS, the open-source spaced repetition algorithm. Four ratings, real intervals.
-- **Games** - rapid fire (45 seconds, streak counter, best score kept on the device) and sentence builder (tap the words in order).
+- **Speaking** - speech recognition compares what the student says with the target sentence.
+- **Words** - a deck of about 150 words scheduled with FSRS, the open-source spaced repetition algorithm.
+- **Games** - rapid fire and sentence builder, best score kept on the device.
 - **Exam practice** - one original reading and writing paper in the shape of the real test.
-- **Offline** - a service worker caches the shell, so the site opens without a connection after the first visit.
+- **Offline** - a service worker caches the shell and the app opens without a connection.
 
-All lesson text, exercises and the practice paper are written for this site. Nothing is copied
-from ministry papers, and there are no invented statistics, testimonials or other players.
+All passages, exercises and the practice paper are written for this site. Nothing is copied
+from ministry papers or textbooks, and there are no invented statistics or testimonials.
+
+The unit themes and the grammar and function lists follow the ministry's English language
+guidelines for secondary schools (2007), which set the syllabus for the second year
+baccalaureate in all streams.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | App shell, styles and the seven views |
+| `index.html` | App shell, styles and the views |
 | `app.js` | Navigation, exercise logic, speech, FSRS scheduler, games |
-| `data.js` | Lessons, exercises, vocabulary deck, listening and speaking sets, practice paper |
-| `manifest.webmanifest` | Web app manifest (icons embedded as data URIs) |
+| `data.js` | Core lessons, exercise bank, listening and speaking sets, practice paper |
+| `units.js` | The ten syllabus units and the extra practice bank |
+| `manifest.webmanifest` | Web app manifest with PNG icons |
 | `sw.js` | Offline cache |
-| `icon.svg` | App icon |
-
-## Next
-
-More lessons per unit, more papers, and PNG icon files for the install prompt.
+| `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | App icons |

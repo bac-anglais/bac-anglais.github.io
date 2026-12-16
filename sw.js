@@ -1,6 +1,6 @@
 /* Offline shell for BAC Anglais. Bump CACHE when files change. */
-var CACHE = 'bac-anglais-v2';
-var ASSETS = ['/', '/index.html', '/app.js', '/data.js', '/manifest.webmanifest', '/icon.svg'];
+var CACHE = 'bac-anglais-v3';
+var ASSETS = ['/', '/index.html', '/app.js', '/data.js', '/units.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }));

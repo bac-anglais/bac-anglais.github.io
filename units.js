@@ -1,0 +1,956 @@
+/* BAC Anglais - one unit per theme of the 2eme annee bac English syllabus.
+   Themes follow the ministry guidelines of 2007 (10 units, 5 per semester) and the
+   order used in class: youth, humour, education, sustainable development, women and
+   power, cultural values, citizenship, international organisations, science and
+   technology, brain drain. All passages and questions are original. */
+
+const UNITS = [
+{
+  id:'u1', n:1, semester:1, title:'The gifts of youth',
+  lead:'Energy, time, plasticity and friends. What the age between school and adult life actually gives you, and what it costs.',
+  reading:{
+    title:'The age that builds', minutes:7,
+    passage:[
+      "Ask adults what they remember about being twenty and you will hear two answers. Some describe energy, curiosity and the freedom to try things. Others remember pressure: exams, family expectations, and the feeling of being measured by results. Both answers are true, and they describe the same age from two sides.",
+      "The gifts of youth are not a slogan. They are specific advantages that fade if they are not used. The first is time. A student of twenty can learn a language, change direction, fail at something small and start again without losing years. The second is plasticity: the brain at that age still adapts quickly to new skills, which is why a first job often teaches more than a course does.",
+      "The third gift is the company of peers. Young people learn from each other at a speed no classroom can match. A group of friends who read, argue and build things together creates its own school. The danger is the same company turning into pressure: the fear of being the one who stays home, the need to live the same life as everyone else.",
+      "In Morocco the pressure has a particular shape. Many students carry the hope of a whole family, and a failure at the baccalaureate feels like a failure for everyone. That weight can push a young person towards a path that looks safe and feels empty. It can also build a discipline that lasts for years.",
+      "What turns these gifts into a life is not talent but direction. A young person who chooses one skill, protects two hours a day for it, and finds one older person to ask honest questions will move further in a year than a cleverer person who waits for the perfect plan."
+    ],
+    questions:[
+      { q:"What does the first paragraph say about adults' memories of being twenty?", o:["They remember it as easy","They remember both energy and pressure","They remember almost nothing","They remember only the exams"], a:1, w:"The paragraph gives two answers and says both are true: energy and pressure." },
+      { q:"According to the text, why does a first job often teach more than a course?", o:["It pays better","The brain at that age adapts quickly to new skills","Courses are badly taught","Jobs last longer"], a:1, w:"The second paragraph links the first job to the plasticity of the brain at that age." },
+      { q:"What danger does the writer see in the company of peers?", o:["Friends give bad advice","It can become pressure to live the same life as everyone else","Young people stop studying","It costs too much money"], a:1, w:"The text says the same company can turn into pressure and the fear of being different." },
+      { q:"How does the text describe the pressure on Moroccan students?", o:["It is smaller than elsewhere","It is carried for a whole family, so failure feels shared","It comes only from teachers","It ends after the baccalaureate"], a:1, w:"Many students carry the hope of a whole family, so a failure feels like a failure for everyone." },
+      { q:"What turns the gifts of youth into a life, according to the writer?", o:["Talent","Waiting for the perfect plan","Direction: one skill, protected hours, one honest older person","A large group of friends"], a:2, w:"The last paragraph names direction, one skill, two protected hours a day and one older person to ask." },
+      { q:"Which sentence best states the writer's view?", o:["Youth is wasted on the young","Advantages matter only when they are used with direction","Exams should be abolished","Peers are a bad influence"], a:1, w:"The gifts are described as advantages that fade if they are not used with direction." }
+    ]
+  },
+  vocab:[
+    { w:"ambition", pos:"noun", d:"a strong wish to achieve something", e:"Her ambition is to study medicine in Rabat." },
+    { w:"commitment", pos:"noun", d:"the decision to give time and effort to something", e:"The club needs a real commitment, not one visit." },
+    { w:"curiosity", pos:"noun", d:"the wish to know or learn about something", e:"Curiosity made him open the old dictionary." },
+    { w:"resilience", pos:"noun", d:"the ability to continue after a difficulty", e:"Resilience matters more than luck in the first year." },
+    { w:"peer pressure", pos:"noun", d:"the influence of friends of the same age on your choices", e:"Peer pressure pushed him to skip the revision session." },
+    { w:"to volunteer", pos:"verb", d:"to offer to do something without being paid", e:"She volunteers at the local library on Saturdays." },
+    { w:"to take the initiative", pos:"phrase", d:"to act first, without waiting to be told", e:"He took the initiative and organised the study group." },
+    { w:"open-minded", pos:"adjective", d:"ready to listen to new ideas", e:"An open-minded teacher accepts a different answer." },
+    { w:"self-confidence", pos:"noun", d:"belief in your own ability", e:"Speaking in class built her self-confidence." },
+    { w:"to burn out", pos:"phrasal verb", d:"to become too tired to continue", e:"Students who never rest burn out before the exams." },
+    { w:"role model", pos:"noun", d:"a person whose behaviour you want to copy", e:"His older sister is his role model." },
+    { w:"determination", pos:"noun", d:"the firm decision to keep trying", e:"With determination she improved her mark by six points." }
+  ],
+  grammar:{
+    title:'Past perfect simple and continuous', minutes:5,
+    body:[
+      "The past perfect simple puts one action before another past action: <i>By the time the exam started, she had finished the revision.</i>",
+      "Form: <b>had + past participle</b>. It is the past of the present perfect: <i>I have lost my notes</i> becomes <i>I had lost my notes</i>.",
+      "Use the past perfect continuous for an activity that was still going on when something else happened: <i>He had been studying for three hours when the power went off.</i> Form: <b>had been + -ing</b>.",
+      "The simple form focuses on the result, the continuous on the activity: <i>She had painted the wall</i> means it was finished; <i>She had been painting the wall</i> means the work was in progress.",
+      "With <b>before, after, by the time, when</b> the past perfect is common, though not always necessary, because those words already show the order."
+    ],
+    examples:[
+      { en:"By 2019 he had already left school.", note:"earlier than another past moment" },
+      { en:"They had been waiting for an hour when the bus came.", note:"activity before an event" },
+      { en:"She had not finished the essay, so she asked for two more days.", note:"result, negative" }
+    ],
+    tip:"Two past actions? Put the earlier one in the past perfect and the later one in the past simple."
+  },
+  functions:{
+    title:'Making and responding to requests', minutes:4,
+    body:[
+      "Make a request: <i>Could you...? Would you mind...? Do you think you could...? I wonder if you could...</i>",
+      "The longer the request, the more polite it sounds. <i>Could you open the window?</i> is fine between friends; <i>Would you mind opening the window?</i> is softer.",
+      "Accept: <i>Of course. / Certainly. / No problem. / I would be glad to.</i>",
+      "Refuse politely and give a reason: <i>I am afraid I cannot, I have a class at that time. / I would rather not, if you do not mind.</i>",
+      "Watch the grammar after <b>Would you mind</b>: the -ing form, never the infinitive."
+    ],
+    examples:[
+      { en:"Could you lend me your notes for the weekend?", note:"neutral request" },
+      { en:"Would you mind speaking a little more slowly?", note:"polite, with -ing" },
+      { en:"I am afraid I cannot help today, I am revising for the test.", note:"refusal plus reason" }
+    ],
+    tip:"A refusal without a reason sounds rude in English; one short reason makes it polite."
+  },
+  writing:{
+    prompt:"Your school magazine is preparing a page on what young people in Morocco can offer their communities. Write an article (about 180 words) describing two gifts of youth and explaining how they can be used. Give one example from your own experience.",
+    tips:[
+      "Open with a short scene or a question, not with a definition.",
+      "Name two specific gifts: time, plasticity, energy, the company of friends.",
+      "Give one example for each gift, and keep it concrete.",
+      "Use the past perfect once to show what happened before something else.",
+      "Finish with a recommendation, not a new idea."
+    ],
+    useful:["One advantage young people have is...","What I noticed in my own case was...","By the time I finished..., I had already...","For that reason, I would suggest..."]
+  },
+  practice:[
+    { u:"Unit 1 - Grammar", q:"By the time the bell rang, the students ___ the whole exercise.", o:["finish","had finished","have finished","were finishing"], a:1, w:"The exercise was completed before another past action, so past perfect." },
+    { u:"Unit 1 - Grammar", q:"She ___ for two hours when the lights went out.", o:["had been revising","revised","has revised","was revised"], a:0, w:"An activity in progress up to a past moment: past perfect continuous." },
+    { u:"Unit 1 - Grammar", q:"He told me he ___ never ___ a mountain before that day.", o:["has / climbed","had / climbed","was / climbing","did / climb"], a:1, w:"Before a past moment, with never: had never climbed." },
+    { u:"Unit 1 - Vocabulary", q:"The ability to keep going after a difficulty is ___.", o:["ambition","resilience","curiosity","determination"], a:1, w:"Resilience is the ability to recover and continue." },
+    { u:"Unit 1 - Functions", q:"Which is the most polite request?", o:["Open the window.","Open the window, please.","Would you mind opening the window?","You must open the window."], a:2, w:"Would you mind + -ing is the softest of these forms." },
+    { u:"Unit 1 - Reading", q:"In the passage, the company of peers is described as ___.", o:["useless for learning","a fast way to learn and a possible source of pressure","the only real school","a reason to leave school"], a:1, w:"The text gives both sides: fast learning and pressure." }
+  ]
+},
+{
+  id:'u2', n:2, semester:1, title:'Humour',
+  lead:'Why jokes work, what laughter does to a group, and how to talk about something funny without losing it.',
+  reading:{
+    title:'The mechanics of a joke', minutes:7,
+    passage:[
+      "A joke is a small machine with two parts: a setup and a turn. The setup builds an expectation, and the turn breaks it in a way that still makes sense. If the turn makes no sense, the joke fails. If the turn is exactly what we expected, there is no joke at all.",
+      "This is why a joke rarely survives translation. The turn usually depends on a double meaning, a sound or a cultural reference that belongs to one language. An English pun on two meanings of the same word cannot be moved into Arabic without losing the mechanism. What can travel is the situation: the stingy neighbour, the impossible exam, the mother who knows everything.",
+      "Laughter is also social. People laugh more in a group than alone, and they laugh more when they hear someone else laugh first. A comedian does not only tell jokes; he gives the audience permission to laugh, and the audience gives the same permission back. Recorded laughter in old television shows worked on this principle, and it still does.",
+      "Humour has a cost when the turn depends on a person. A joke about a group is funny to the people inside the group and a small injury to the people outside it, and the difference is not a matter of sensitivity. It is a question of who is holding the power in the room.",
+      "In an exam answer, humour is easier to analyse than to perform. Say what the expectation was, how it was broken, and why the break is acceptable. That three-part answer works for a cartoon as well as for a sentence."
+    ],
+    questions:[
+      { q:"What are the two parts of a joke according to the text?", o:["A speaker and a listener","A setup and a turn","A word and a picture","A story and a moral"], a:1, w:"The first paragraph names the setup and the turn." },
+      { q:"Why does a joke rarely survive translation?", o:["Other languages have no humour","The turn depends on meaning, sound or a cultural reference","Translators are not funny","Jokes are too short"], a:1, w:"The turn usually depends on a double meaning, a sound or a cultural reference." },
+      { q:"What can travel between languages, according to the passage?", o:["Puns","The situation behind the joke","Word play","The exact wording"], a:1, w:"The text says what can travel is the situation." },
+      { q:"What does the text say about laughter in a group?", o:["It is rarer than laughing alone","People laugh more, and laughter gives permission to laugh","It is always polite","It has no effect"], a:1, w:"People laugh more in a group and laughter gives the audience permission." },
+      { q:"When does humour have a cost?", o:["When it is too long","When the turn depends on a person or a group","When it is written down","When nobody laughs"], a:1, w:"A joke about a group injures the people outside it; the text links this to power." },
+      { q:"How does the writer suggest analysing humour in an exam?", o:["By explaining the joke in detail","By naming the expectation, the break, and why the break is acceptable","By translating it","By saying whether it is funny"], a:1, w:"The last paragraph gives that three-part answer." }
+    ]
+  },
+  vocab:[
+    { w:"joke", pos:"noun", d:"something said to make people laugh", e:"He told a joke about the school bus." },
+    { w:"punchline", pos:"noun", d:"the last part of a joke that makes it funny", e:"The punchline depended on a double meaning." },
+    { w:"pun", pos:"noun", d:"a play on two meanings of a word", e:"The pun works in English but not in Arabic." },
+    { w:"irony", pos:"noun", d:"saying the opposite of what you mean", e:"The irony was lost on the younger students." },
+    { w:"sarcasm", pos:"noun", d:"irony used to hurt or criticise", e:"His sarcasm made the room uncomfortable." },
+    { w:"to make fun of", pos:"phrase", d:"to laugh at someone in an unkind way", e:"It is not humour when you make fun of a classmate." },
+    { w:"cartoonist", pos:"noun", d:"a person who draws cartoons", e:"The cartoonist drew the minister as a snail." },
+    { w:"to exaggerate", pos:"verb", d:"to describe something as bigger than it is", e:"Comedy often exaggerates a small habit." },
+    { w:"sense of humour", pos:"phrase", d:"the ability to see and enjoy what is funny", e:"She has a dry sense of humour." },
+    { w:"to take a joke", pos:"phrase", d:"to accept being laughed at", e:"He can take a joke about himself." },
+    { w:"audience", pos:"noun", d:"the people watching or listening", e:"The audience laughed before the punchline." },
+    { w:"self-deprecating", pos:"adjective", d:"making jokes about yourself", e:"His self-deprecating humour put everyone at ease." }
+  ],
+  grammar:{
+    title:'Reported speech: statements', minutes:5,
+    body:[
+      "When you report a statement, the tense usually moves one step back: <i>\"I am tired,\" she said</i> becomes <i>She said she was tired.</i>",
+      "Present simple goes to past simple, present perfect and past simple go to past perfect, will goes to would, can goes to could, must goes to had to.",
+      "Time and place words move too: now becomes then, today becomes that day, tomorrow becomes the next day, here becomes there.",
+      "<b>Say</b> does not take a person: <i>He said that it was late.</i> <b>Tell</b> needs one: <i>He told me that it was late.</i>",
+      "If the reporting verb is in the present, nothing moves: <i>She says she is tired.</i>"
+    ],
+    examples:[
+      { en:"He said he had never heard that joke before.", note:"past simple to past perfect" },
+      { en:"She told us she would send the cartoon the next day.", note:"will to would, tomorrow to the next day" },
+      { en:"The teacher says the exam is on Monday.", note:"reporting verb in the present: no change" }
+    ],
+    tip:"One step back for the tense, one step away for the time words."
+  },
+  functions:{
+    title:'Responding to good and bad news', minutes:4,
+    body:[
+      "Good news: <i>That is wonderful news. / I am so pleased for you. / Congratulations! / You must be delighted.</i>",
+      "Bad news: <i>I am sorry to hear that. / That is terrible. / How awful. / Is there anything I can do?</i>",
+      "Soften bad news before you give it: <i>I am afraid I have some bad news.</i> Then give the fact, then offer help.",
+      "Show you are listening before you answer: <i>Really? / You are joking. / That is a surprise.</i>",
+      "In the exam, a function question often asks what the second speaker is doing, not what the words mean."
+    ],
+    examples:[
+      { en:"You passed with a distinction? That is wonderful news.", note:"responding to good news" },
+      { en:"I am sorry to hear about your grandfather.", note:"responding to bad news" },
+      { en:"I am afraid I have some bad news about the trip.", note:"softening before the fact" }
+    ],
+    tip:"Never answer bad news with advice first. Acknowledge it, then ask if help is wanted."
+  },
+  writing:{
+    prompt:"Your school is preparing a comedy evening. Write an email (about 160 words) to a classmate describing the event, explaining why you think humour matters at school, and asking them to take part.",
+    tips:[
+      "An email has a greeting, a clear purpose in the first line, and a closing.",
+      "Describe the evening concretely: sketches, a stand-up slot, a cartoon wall.",
+      "Give two reasons why humour helps at school.",
+      "Ask your classmate something specific, not just to come.",
+      "Use reported speech once: what the teacher said about the idea."
+    ],
+    useful:["I am writing to tell you about...","The teacher said that...","Would you be interested in...?","Let me know by Friday if you can."]
+  },
+  practice:[
+    { u:"Unit 2 - Grammar", q:"She said she ___ the film the week before.", o:["sees","has seen","had seen","will see"], a:2, w:"Last week becomes the week before, and the tense moves back to past perfect." },
+    { u:"Unit 2 - Grammar", q:"He ___ me that the show had been cancelled.", o:["said","told","spoke","talked"], a:1, w:"Tell takes a person: he told me that..." },
+    { u:"Unit 2 - Grammar", q:"\"I will help you,\" she said. She said she ___ help me.", o:["will","would","can","had"], a:1, w:"Will becomes would in reported speech." },
+    { u:"Unit 2 - Vocabulary", q:"A play on two meanings of a word is a ___.", o:["pun","plot","quotation","slogan"], a:0, w:"A pun plays on two meanings or two similar sounds." },
+    { u:"Unit 2 - Functions", q:"Your friend says she failed the driving test. The best response is:", o:["You should have studied more.","I am sorry to hear that.","That is wonderful news.","It does not matter."], a:1, w:"Acknowledge the bad news before anything else." },
+    { u:"Unit 2 - Reading", q:"According to the passage, recorded laughter in old shows worked because ___.", o:["it was cheap","laughter gives the audience permission to laugh","it replaced the jokes","it was louder than the actors"], a:1, w:"The text explains laughter as social permission." }
+  ]
+},
+{
+  id:'u3', n:3, semester:1, title:'Formal, informal and non-formal education',
+  lead:'Three ways of learning, what each one gives you, and how to talk about your own path without apologising for it.',
+  reading:{
+    title:'Three doors into the same room', minutes:7,
+    passage:[
+      "Education is usually drawn as a ladder. In fact it is closer to a building with three doors. Formal education is the door with a timetable: a school, a programme, a certificate at the end. It is efficient because it is organised, and limited because it measures only what it can examine.",
+      "Informal education is everything you learn without a plan: from a grandmother's cooking, from fixing a bicycle, from a year of listening to songs in another language. Nobody certifies it, which is why it disappears from a curriculum vitae even when it explains most of what a person can do.",
+      "Non-formal education sits between the two. It is organised but not certified: a theatre workshop, a coding club, a literacy class in a mosque courtyard, a first-aid course run by a charity. It has a teacher and a programme, but no diploma, and it is often where a student discovers the subject that formal school failed to make interesting.",
+      "Morocco has a long tradition of the third door. Literacy campaigns, village associations and youth centres have taught skills that the school system could not reach. The weakness is continuity: a workshop that runs for three months and then closes teaches enthusiasm and leaves a gap.",
+      "The practical lesson for a student is not to choose one door. A certificate opens the first interview; a club gives the first real project; the informal hours give the confidence to speak in that interview. The three work best when they feed each other."
+    ],
+    questions:[
+      { q:"How does the writer describe formal education?", o:["Organised but limited to what can be examined","Useless without a club","The only real education","A tradition of the third door"], a:0, w:"It is efficient because it is organised, and limited because it measures only what it can examine." },
+      { q:"Why does informal learning disappear from a CV?", o:["It is not real learning","Nobody certifies it","It happens too young","Employers do not care"], a:1, w:"Nobody certifies it, so it does not appear even when it explains most of what a person can do." },
+      { q:"What makes non-formal education different from formal education?", o:["It has no teacher","It is organised but not certified","It is always free","It takes longer"], a:1, w:"It has a teacher and a programme, but no diploma." },
+      { q:"What weakness does the text find in Morocco's non-formal tradition?", o:["Too many diplomas","A lack of continuity when short projects end","Too much money","Too few students"], a:1, w:"A workshop that runs for three months and then closes leaves a gap." },
+      { q:"What does the writer advise a student to do?", o:["Choose one door only","Use all three, because they feed each other","Avoid formal education","Collect only certificates"], a:1, w:"The last paragraph says not to choose one door; the three work best together." },
+      { q:"The building with three doors is used in the text as ___.", o:["a real school in Rabat","an image for three kinds of education","a criticism of architects","a historical fact"], a:1, w:"It is a comparison, a metaphor for the three kinds of education." }
+    ]
+  },
+  vocab:[
+    { w:"curriculum", pos:"noun", d:"the subjects taught in a school or programme", e:"Coding is now part of the curriculum." },
+    { w:"literacy", pos:"noun", d:"the ability to read and write", e:"Adult literacy classes run in the evening." },
+    { w:"certificate", pos:"noun", d:"an official paper showing you finished something", e:"The certificate arrived three months later." },
+    { w:"vocational training", pos:"phrase", d:"training for a practical job", e:"He chose vocational training in electricity." },
+    { w:"dropout", pos:"noun", d:"a student who leaves school before finishing", e:"The association works with school dropouts." },
+    { w:"to enrol", pos:"verb", d:"to register for a course", e:"She enrolled in a evening class." },
+    { w:"compulsory", pos:"adjective", d:"required by law or rules", e:"School is compulsory until a certain age." },
+    { w:"syllabus", pos:"noun", d:"the list of topics in a course", e:"The syllabus includes ten units." },
+    { w:"to attend", pos:"verb", d:"to be present at a class or event", e:"He attends the club every Wednesday." },
+    { w:"assessment", pos:"noun", d:"the way work or progress is measured", e:"Continuous assessment counts for part of the mark." },
+    { w:"self-taught", pos:"adjective", d:"having learned without a teacher", e:"She is a self-taught programmer." },
+    { w:"to catch up", pos:"phrasal verb", d:"to reach the level you missed", e:"He missed a month and had to catch up." }
+  ],
+  grammar:{
+    title:'Modals of obligation, prohibition and advice', minutes:5,
+    body:[
+      "<b>Must</b> and <b>have to</b> both express obligation. <i>Must</i> is often the speaker's own feeling; <i>have to</i> is often an outside rule: <i>You must rest</i> (my opinion) / <i>You have to wear a badge</i> (school rule).",
+      "<b>Must not</b> is prohibition. <b>Do not have to</b> means it is not necessary. The difference is total: <i>You must not smoke here</i> (forbidden) / <i>You do not have to come</i> (your choice).",
+      "<b>Should</b> and <b>ought to</b> give advice. <b>Had better</b> is stronger advice, close to a warning: <i>You had better revise tonight.</i>",
+      "<b>Can</b> and <b>be allowed to</b> express permission: <i>You can use a dictionary. / Students are not allowed to leave early.</i>",
+      "For the past, use <b>had to</b> and <b>was allowed to</b>. <i>Must</i> has no past form of its own."
+    ],
+    examples:[
+      { en:"Students must not use their phones during the test.", note:"prohibition" },
+      { en:"You do not have to buy the book; it is online.", note:"no obligation" },
+      { en:"You should see a doctor about that cough.", note:"advice" }
+    ],
+    tip:"Must not = forbidden. Do not have to = not necessary. Getting these two confused changes the meaning completely."
+  },
+  functions:{
+    title:'Asking for and giving advice', minutes:4,
+    body:[
+      "Ask: <i>What should I do about...? Do you think I ought to...? If you were me, what would you do?</i>",
+      "Give: <i>You should... / You had better... / Have you thought about...? / Why don't you...? / It might be a good idea to...</i>",
+      "Refuse advice politely: <i>That is a good idea, but I have already tried it.</i>",
+      "Advice is softer when it is a question: <i>Have you thought about the vocational course?</i> is easier to hear than <i>You must take the vocational course.</i>",
+      "In the exam, the function question usually asks you to match a sentence to its purpose, not to translate it."
+    ],
+    examples:[
+      { en:"If I were you, I would ask about the evening classes.", note:"second conditional as advice" },
+      { en:"You had better check the deadline today.", note:"strong advice, almost a warning" },
+      { en:"Why don't you talk to the careers teacher?", note:"soft suggestion" }
+    ],
+    tip:"Advice with a reason is accepted twice as often as advice alone."
+  },
+  writing:{
+    prompt:"Your school magazine is preparing a guide for students who are thinking of leaving school early. Write the guide (about 180 words): explain the three kinds of education, give the arguments for finishing school, and suggest one non-formal route for a student who wants to learn a practical skill.",
+    tips:[
+      "Use a heading and two short paragraphs plus a list.",
+      "Name the three kinds of education with one example each.",
+      "Use must, have to and should accurately.",
+      "Give one route with a concrete detail: where, how long, what you get.",
+      "Close with one sentence of advice, not a slogan."
+    ],
+    useful:["It is worth remembering that...","One option is to...","You do not have to choose immediately.","In my view, the safest route is..."]
+  },
+  practice:[
+    { u:"Unit 3 - Grammar", q:"You ___ bring a pen; the school gives you one.", o:["mustn't","don't have to","shouldn't","can't"], a:1, w:"It is not necessary, so do not have to. Must not would mean it is forbidden." },
+    { u:"Unit 3 - Grammar", q:"Visitors ___ smoke inside the building.", o:["don't have to","must not","should not to","needn't"], a:1, w:"Smoking inside is forbidden: must not." },
+    { u:"Unit 3 - Grammar", q:"I ___ walk to school yesterday because the bus was on strike.", o:["must","had to","have to","should"], a:1, w:"Must has no past form; use had to." },
+    { u:"Unit 3 - Vocabulary", q:"A student who leaves school before finishing is a ___.", o:["tutor","dropout","graduate","trainer"], a:1, w:"A dropout leaves before completing the course." },
+    { u:"Unit 3 - Functions", q:"\"Have you thought about the evening classes?\" This is ___.", o:["a complaint","a soft suggestion","a prohibition","an apology"], a:1, w:"A question form makes the suggestion softer." },
+    { u:"Unit 3 - Reading", q:"Non-formal education is described as ___.", o:["unorganised and uncertified","organised but not certified","certified but not organised","the same as informal education"], a:1, w:"It has a teacher and a programme but no diploma." }
+  ]
+},
+{
+  id:'u4', n:4, semester:1, title:'Sustainable development',
+  lead:'Meeting the needs of today without taking the ground from tomorrow. The vocabulary of cause, effect and responsibility.',
+  reading:{
+    title:'The cost that is not on the price tag', minutes:8,
+    passage:[
+      "A bottle of water in a shop costs a few dirhams. The price does not include the oil used to make the plastic, the fuel used to carry the bottle, or the cost of collecting it after it is thrown away. Economists call these hidden costs externalities: they are real, they are paid, but not by the person who bought the bottle.",
+      "Sustainable development begins with a simple question: who pays? A development that uses up water, soil or fuel faster than nature replaces it sends the bill to people who are not in the shop, often in another country, and always later in time.",
+      "Morocco is a useful place to see the problem clearly. Water is scarce and rainfall is irregular, so every decision about irrigation matters. Solar and wind projects have grown quickly, which reduces the import bill for fuel and creates technical jobs that did not exist twenty years ago. At the same time, cities produce more waste than their collection systems can absorb, and a river that carries it becomes a public health question.",
+      "The three pillars usually named are economic, social and environmental. The difficulty is that they can disagree. Closing a polluting factory is good for the environment and bad for the two hundred families who work there. A serious plan does not pretend the disagreement away; it names the trade-off and finds a transition, with training, with new activity, with time.",
+      "For a student the useful habits are modest. Repair before you replace. Carry a bottle instead of buying one. Notice when a number in an advertisement hides who pays. None of this is a solution on its own, and all of it changes what a generation considers normal."
+    ],
+    questions:[
+      { q:"What is an externality, as described in the text?", o:["A tax on imports","A real cost that the buyer does not pay","A price rise in winter","A government subsidy"], a:1, w:"Hidden costs that are real, paid, but not by the buyer." },
+      { q:"What question does sustainable development begin with?", o:["How fast can we grow?","Who pays?","Who is the minister?","How much water is there?"], a:1, w:"The second paragraph: sustainable development begins with the question who pays." },
+      { q:"Why is water a central issue in Morocco, according to the text?", o:["Water is exported","It is scarce and rainfall is irregular","Nobody uses it for farming","It is cheaper than fuel"], a:1, w:"Water is scarce and rainfall is irregular, so irrigation decisions matter." },
+      { q:"What does the text say about the three pillars?", o:["They always agree","They can disagree, and a serious plan names the trade-off","They are only economic","They are a foreign idea"], a:1, w:"The fourth paragraph says the pillars can disagree and the trade-off must be named." },
+      { q:"Which example of a trade-off does the writer give?", o:["Building more schools","Closing a polluting factory that employs two hundred families","Buying a new bus","Raising the price of water"], a:1, w:"That example appears in the fourth paragraph." },
+      { q:"What is the writer's attitude to small personal habits?", o:["They are pointless","They are a complete solution","They are modest but they change what a generation considers normal","They are more important than laws"], a:2, w:"The last paragraph calls them modest and says they change what a generation considers normal." }
+    ]
+  },
+  vocab:[
+    { w:"sustainable", pos:"adjective", d:"able to continue without using up resources", e:"Sustainable farming keeps the soil alive." },
+    { w:"renewable energy", pos:"phrase", d:"energy from sources that do not run out", e:"Wind and sun are renewable energy." },
+    { w:"to pollute", pos:"verb", d:"to make water, air or land dirty", e:"The factory polluted the river for years." },
+    { w:"waste", pos:"noun", d:"material that is thrown away", e:"The city produces more waste each year." },
+    { w:"scarce", pos:"adjective", d:"not available in large amounts", e:"Water is scarce in the south." },
+    { w:"to recycle", pos:"verb", d:"to treat waste so it can be used again", e:"They recycle paper at the school." },
+    { w:"footprint", pos:"noun", d:"the effect an activity has on the environment", e:"A short flight has a large carbon footprint." },
+    { w:"trade-off", pos:"noun", d:"a balance between two things you cannot both have fully", e:"There is a trade-off between cost and quality." },
+    { w:"irrigation", pos:"noun", d:"bringing water to land for farming", e:"Drip irrigation saves a lot of water." },
+    { w:"biodiversity", pos:"noun", d:"the variety of plants and animals in a place", e:"The wetland is important for biodiversity." },
+    { w:"to preserve", pos:"verb", d:"to keep something safe from damage", e:"We must preserve the old medina." },
+    { w:"awareness", pos:"noun", d:"knowledge that something exists or matters", e:"The campaign raised awareness about plastic." }
+  ],
+  grammar:{
+    title:'The passive voice and passive with modals', minutes:5,
+    body:[
+      "Use the passive when the action matters more than the doer, or when the doer is unknown: <i>The results were published in June.</i>",
+      "Form: <b>be</b> in the right tense plus the past participle: is written, was written, has been written, will be written.",
+      "With modals, the pattern is <b>modal + be + past participle</b>: <i>Waste must be collected daily. / The plan could be improved. / Water should not be wasted.</i>",
+      "Add <b>by + agent</b> only when it is useful: <i>The report was written by a team from Agadir.</i>",
+      "The passive is common in reports, rules and scientific writing because it keeps the attention on the fact."
+    ],
+    examples:[
+      { en:"Plastic bags are banned in many shops.", note:"present simple passive" },
+      { en:"The wetland has been protected since 1996.", note:"present perfect passive" },
+      { en:"Waste must be sorted before collection.", note:"modal passive: must + be + participle" }
+    ],
+    tip:"If the sentence already has an object, it can usually go passive. Ask what the reader needs to see first."
+  },
+  functions:{
+    title:'Expressing regret, wish and if only', minutes:4,
+    body:[
+      "Regret about the past: <i>I wish I had taken the other course. / If only we had started earlier.</i> Both take <b>had + past participle</b>.",
+      "Wish about the present: <i>I wish I had more time. / If only the river were clean.</i> Both take the past simple, and <b>were</b> with all persons.",
+      "Wish about a habit that annoys you: <i>I wish people would stop throwing rubbish in the street.</i>",
+      "Say sorry for a regret in a formal way: <i>I regret not applying earlier. / I should have checked the deadline.</i>",
+      "<b>Should have + participle</b> is the most common way to express regret about your own action."
+    ],
+    examples:[
+      { en:"If only the town had kept the old trees.", note:"regret about the past" },
+      { en:"I wish I had known about the water problem sooner.", note:"past perfect after wish" },
+      { en:"I should have brought a reusable bottle.", note:"regret about my own action" }
+    ],
+    tip:"Wish plus past perfect looks back. Wish plus past simple looks at now. Never use will after wish."
+  },
+  writing:{
+    prompt:"Your town council has asked students for ideas. Write a short report (about 180 words) on one environmental problem in your area: describe it, explain its causes and effects, and propose two practical measures.",
+    tips:[
+      "A report has a title, an introduction, a body with two short sections, and a recommendation.",
+      "Use the passive for facts: waste is collected, water is wasted.",
+      "Separate causes from effects with clear linking words: because of, as a result, which leads to.",
+      "Make the two measures concrete: who does what, by when.",
+      "Do not invent statistics. Describe what you have seen."
+    ],
+    useful:["The purpose of this report is to...","One cause of the problem is...","As a result,...","I would recommend that..."]
+  },
+  practice:[
+    { u:"Unit 4 - Grammar", q:"The bottles ___ before they are transported.", o:["must wash","must be washed","must to be washed","must been washed"], a:1, w:"Modal passive: modal + be + past participle." },
+    { u:"Unit 4 - Grammar", q:"The old medina ___ by thousands of tourists every year.", o:["visits","is visited","has visiting","was visiting"], a:1, w:"The action matters, not the doer: present simple passive." },
+    { u:"Unit 4 - Functions", q:"I wish I ___ the tap when I left the house.", o:["turned off","had turned off","turn off","would turn off"], a:1, w:"Regret about the past takes the past perfect." },
+    { u:"Unit 4 - Functions", q:"If only water ___ cheaper to treat.", o:["is","was","will be","had been"], a:1, w:"A wish about the present takes the past simple." },
+    { u:"Unit 4 - Vocabulary", q:"A balance between two things you cannot fully have at once is a ___.", o:["trade-off","target","treaty","trademark"], a:0, w:"A trade-off accepts a cost on one side to gain on the other." },
+    { u:"Unit 4 - Vocabulary", q:"Water that is not plentiful is ___.", o:["scarce","sustainable","renewable","compulsory"], a:0, w:"Scarce means not available in large amounts." }
+  ]
+},
+{
+  id:'u5', n:5, semester:1, title:'Women and power',
+  lead:'Access to decision, not only to work. The language of gender, representation and change.',
+  reading:{
+    title:'Beyond the statistics', minutes:8,
+    passage:[
+      "Power is not only the right to sign a document. It is also the ability to be in the room where the document is discussed. A country can have many women in work and still have very few in the rooms where budgets, laws and priorities are decided. The two numbers measure different things.",
+      "Morocco shows both movements at once. Universities produce more women graduates than men in several fields, and women are visible in medicine, teaching, engineering and the civil service. At the same time, the share of women in the national parliament and in local councils remains low compared with the size of the population they represent. Progress in education has not translated into the same progress in decision.",
+      "Two obstacles are usually named. The first is time. A woman who carries most of the household work has fewer hours for meetings, travel and the informal networking that turns a career into a position of influence. The second is expectation. Families, employers and voters can accept a woman as a professional while still finding it strange that she leads.",
+      "Legal reform has moved faster than habit. Family law, the constitution and several sector rules now state equality more clearly than they did a generation ago, and quotas have opened council seats that were closed in practice. A quota is not equality, but it can change what people consider normal, and that is often the step before equality.",
+      "The most useful question for a student is not whether the situation is fair, which is easy to answer, but where the next opening is. Student unions, local associations and school committees are the rooms where the habit of speaking in public is built, and they are open now."
+    ],
+    questions:[
+      { q:"What distinction does the first paragraph make?", o:["Between work and education","Between being in work and being where decisions are made","Between law and habit","Between men and women graduates"], a:1, w:"Power includes being in the room where decisions happen." },
+      { q:"What does the text say about women graduates in Morocco?", o:["There are fewer than men everywhere","They are more numerous than men in several fields","They do not work","They all leave the country"], a:1, w:"Universities produce more women graduates than men in several fields." },
+      { q:"Which two obstacles does the text name?", o:["Money and transport","Time and expectation","Language and age","Health and housing"], a:1, w:"Household work reduces available hours, and expectation still finds a woman leader strange." },
+      { q:"What does the text say about quotas?", o:["They are equality itself","They are not equality but they change what people consider normal","They should be removed","They are illegal"], a:1, w:"A quota is not equality, but it can change what people consider normal." },
+      { q:"What does the writer say has moved faster than habit?", o:["Education","Legal reform","Transport","Salaries"], a:1, w:"Legal reform has moved faster than habit." },
+      { q:"What does the writer recommend to a student?", o:["Waiting for the law to change","Looking for the next opening, such as unions and associations","Leaving the country","Avoiding politics"], a:1, w:"The last paragraph points to student unions, associations and committees as open rooms." }
+    ]
+  },
+  vocab:[
+    { w:"equality", pos:"noun", d:"the state of having the same rights", e:"The law states equality between citizens." },
+    { w:"gender", pos:"noun", d:"the social roles attached to being male or female", e:"The report studies gender and pay." },
+    { w:"representation", pos:"noun", d:"having people who speak for a group", e:"Women's representation in councils is still low." },
+    { w:"empowerment", pos:"noun", d:"the process of gaining power and confidence", e:"Training is a form of empowerment." },
+    { w:"quota", pos:"noun", d:"a fixed share that must be given to a group", e:"The quota opened seats on the council." },
+    { w:"stereotype", pos:"noun", d:"a fixed idea about a whole group", e:"The advertisement repeated an old stereotype." },
+    { w:"discrimination", pos:"noun", d:"unfair treatment because of who someone is", e:"She complained about discrimination in promotion." },
+    { w:"household chores", pos:"phrase", d:"the everyday work of keeping a home", e:"Household chores are still shared unequally." },
+    { w:"to lead", pos:"verb", d:"to be in charge of a group", e:"She leads a team of twelve engineers." },
+    { w:"decision-making", pos:"noun", d:"the process of choosing what will be done", e:"Women are under-represented in decision-making." },
+    { w:"to promote", pos:"verb", d:"to move someone to a higher position", e:"He was promoted after two years." },
+    { w:"awareness campaign", pos:"phrase", d:"a public effort to inform people", e:"The awareness campaign reached every school." }
+  ],
+  grammar:{
+    title:'Conditional type 3, wish and if only', minutes:5,
+    body:[
+      "The third conditional describes an impossible past: <i>If I had started earlier, I would have finished.</i> Form: <b>if + had + participle, would have + participle</b>.",
+      "The negative form is common: <i>If she had not missed the train, she would not have met him.</i>",
+      "Do not put <b>would</b> in the if-clause. <i>If I would have known</i> is a common error; write <i>If I had known</i>.",
+      "<b>Wish</b> and <b>if only</b> use the same forms: past perfect for regret about the past, past simple for an unreal present.",
+      "Count the pasts to choose: none means first conditional, one means second, two means third."
+    ],
+    examples:[
+      { en:"If the council had acted sooner, the river would have recovered.", note:"third conditional: nothing can change now" },
+      { en:"If I had known the deadline, I would have applied.", note:"regret about the past" },
+      { en:"If only more women had been in the room.", note:"if only plus past perfect" }
+    ],
+    tip:"Third conditional: the past is closed. Second conditional: the present is imagined. Choose by asking what still can change."
+  },
+  functions:{
+    title:'Complaining and apologising', minutes:4,
+    body:[
+      "Complain politely: <i>I am afraid I have a problem with... / I am not happy about... / I would like to complain about...</i>",
+      "State the fact, then the effect, then what you want: <i>The room was not cleaned, so I could not sleep, and I would like another one.</i>",
+      "Apologise: <i>I am very sorry about that. / I do apologise for the delay. / Please accept my apologies.</i>",
+      "Accept an apology: <i>That is all right. / No harm done. / Thank you for telling me.</i>",
+      "Add a repair when you apologise: <i>I am sorry, I will send it today.</i> An apology without a repair sounds empty."
+    ],
+    examples:[
+      { en:"I am afraid the order arrived two weeks late.", note:"polite complaint, fact first" },
+      { en:"I do apologise for the mistake, I will correct it now.", note:"apology plus repair" },
+      { en:"I would like to complain about the noise from the workshop.", note:"formal complaint opener" }
+    ],
+    tip:"A complaint with three parts, fact, effect, request, is almost always answered seriously."
+  },
+  writing:{
+    prompt:"Your school magazine is preparing a file on women and power in Morocco. Write an article (about 180 words) arguing that decision-making matters as much as access to education. Give two reasons and one example.",
+    tips:[
+      "State your position in the first two sentences.",
+      "Give two reasons, each followed by a short example.",
+      "Use the third conditional once to show a missed possibility.",
+      "Use linking words: however, as a result, in the same way.",
+      "Close with one concrete recommendation for students."
+    ],
+    useful:["It is often said that...","However, the picture changes when...","Had the law not changed,...","What would make a real difference is..."]
+  },
+  practice:[
+    { u:"Unit 5 - Grammar", q:"If she ___ the meeting, she would have heard the decision.", o:["attended","had attended","would attend","attends"], a:1, w:"Third conditional: if + had + past participle." },
+    { u:"Unit 5 - Grammar", q:"I wish I ___ more confident at the interview.", o:["was","were","had been","would be"], a:1, w:"A wish about the present takes the past simple, and were with all persons." },
+    { u:"Unit 5 - Grammar", q:"If they had trained her, she ___ the team.", o:["would lead","would have led","led","will lead"], a:1, w:"The result of a third conditional takes would have + participle." },
+    { u:"Unit 5 - Vocabulary", q:"A fixed idea about a whole group of people is a ___.", o:["quota","stereotype","statistic","syllabus"], a:1, w:"A stereotype is a fixed, generalised idea." },
+    { u:"Unit 5 - Functions", q:"Which sentence is a polite complaint?", o:["This service is a disaster.","I am afraid the room was not cleaned.","You never do anything right.","I want my money now."], a:1, w:"I am afraid plus the fact is the polite pattern." },
+    { u:"Unit 5 - Reading", q:"The passage argues that quotas ___.", o:["create equality by themselves","can change what people consider normal","are the main cause of inequality","have no effect at all"], a:1, w:"A quota is not equality, but it changes what is considered normal." }
+  ]
+},
+{
+  id:'u6', n:6, semester:2, title:'Cultural values',
+  lead:'What a culture hands down, how identity is built, and why a stereotype is a lazy sentence.',
+  reading:{
+    title:'The suitcase and the mirror', minutes:8,
+    passage:[
+      "Culture is often described as a suitcase you carry: language, food, music, manners, the way you greet an older person. The image is useful and incomplete. A suitcase is closed and finished; a culture is a conversation that continues, and everyone in it changes what is inside.",
+      "Values are the part of culture that decides what counts as good behaviour. In one family, looking an adult in the eye shows honesty; in another, it shows disrespect. Neither family is wrong. The rule belongs to a system, and a visitor who ignores the system will be misunderstood even when the words are correct.",
+      "Identity is built at the meeting point of several systems. A student from Casablanca may speak Arabic at home, French at university, English online and Amazigh with grandparents, and switch between them without noticing. Each language carries a way of being polite, a way of joking, a way of disagreeing. That is not confusion; it is range.",
+      "Stereotypes appear when a system is described from outside with one sentence. The tourist brochure needs a short sentence, and the short sentence is always false in detail. The remedy is not to defend the group with another slogan, but to replace the sentence with a specific case: a name, a place, a habit that does not fit the picture.",
+      "Cultural exchange works when both sides can be specific. A partnership between two schools fails if each one performs its own folklore for the other. It succeeds when students work on the same problem, say water in a dry town, and discover that their assumptions, not only their solutions, were different."
+    ],
+    questions:[
+      { q:"Why does the writer call the suitcase image incomplete?", o:["Because suitcases are heavy","Because a culture keeps changing and everyone in it changes it","Because people travel less now","Because culture has no content"], a:1, w:"A suitcase is closed and finished; a culture is a conversation that continues." },
+      { q:"What example shows that the same behaviour can mean different things?", o:["Greeting with a handshake","Looking an adult in the eye","Speaking English online","Eating with the family"], a:1, w:"Honesty in one family, disrespect in another." },
+      { q:"What does the writer say about a student who uses four languages?", o:["It creates confusion","It gives range, because each language carries its own way of being polite or joking","It is a waste of time","It is impossible in Morocco"], a:1, w:"The text says it is not confusion; it is range." },
+      { q:"How does the text suggest fighting a stereotype?", o:["With a better slogan","By replacing the sentence with a specific case","By ignoring it","By repeating the truth"], a:1, w:"Replace the sentence with a specific case: a name, a place, a habit." },
+      { q:"When does a school partnership succeed, according to the passage?", o:["When each school performs its folklore","When students work on the same problem and compare assumptions","When they only exchange photographs","When one side adopts the other culture"], a:1, w:"The last paragraph: working on the same problem reveals different assumptions." },
+      { q:"Which sentence best sums up the writer's view of cultural values?", o:["They are fixed and must be defended","They are rules inside a system, and meaning depends on the system","They are the same everywhere","They belong only to older people"], a:1, w:"The second paragraph: the rule belongs to a system." }
+    ]
+  },
+  vocab:[
+    { w:"heritage", pos:"noun", d:"traditions and buildings passed down", e:"The medina is part of the national heritage." },
+    { w:"custom", pos:"noun", d:"a usual way of behaving in a group", e:"Offering tea to a guest is a custom here." },
+    { w:"values", pos:"noun", d:"beliefs about what is good and important", e:"Honesty is one of the family's values." },
+    { w:"identity", pos:"noun", d:"who a person or group is", e:"Language is a strong part of identity." },
+    { w:"stereotype", pos:"noun", d:"a fixed and simplified idea about a group", e:"The film repeated a stereotype about villages." },
+    { w:"prejudice", pos:"noun", d:"an opinion formed without knowledge", e:"Prejudice closes doors before anyone speaks." },
+    { w:"tolerance", pos:"noun", d:"acceptance of differences", e:"Tolerance is taught by living together." },
+    { w:"to belong", pos:"verb", d:"to feel part of a group", e:"She belongs to a theatre group in Fes." },
+    { w:"to preserve", pos:"verb", d:"to keep something from being lost", e:"They preserve the songs of the region." },
+    { w:"cultural exchange", pos:"phrase", d:"sharing culture between groups", e:"The trip was a real cultural exchange." },
+    { w:"tradition", pos:"noun", d:"a practice passed down over years", e:"The tradition goes back several centuries." },
+    { w:"misunderstanding", pos:"noun", d:"a failure to understand each other", e:"The silence caused a misunderstanding." }
+  ],
+  grammar:{
+    title:'Relative clauses: restrictive and non-restrictive', minutes:5,
+    body:[
+      "A restrictive relative clause identifies which person or thing you mean, and it is not separated by commas: <i>The teacher who taught us last year has left.</i>",
+      "A non-restrictive clause adds information about something already identified, and it takes commas: <i>My teacher, who taught us last year, has left.</i>",
+      "Use <b>who</b> for people, <b>which</b> for things, <b>where</b> for places, <b>whose</b> for possession: <i>the writer whose book we read</i>.",
+      "In a restrictive clause, <b>that</b> can replace who or which: <i>the custom that interests me</i>. In a non-restrictive clause, <b>that</b> is not possible.",
+      "In an object clause the relative pronoun can be left out: <i>the book (which) I bought</i>. It cannot be left out in a subject clause: <i>the book which won the prize</i>."
+    ],
+    examples:[
+      { en:"The festival that takes place in May attracts many visitors.", note:"restrictive: which festival" },
+      { en:"The festival, which takes place in May, attracts many visitors.", note:"non-restrictive: extra information" },
+      { en:"She is the student whose project won the prize.", note:"whose for possession" }
+    ],
+    tip:"Commas change the meaning. Without them the clause identifies; with them it only adds."
+  },
+  functions:{
+    title:'Expressing opinion, agreeing and disagreeing', minutes:4,
+    body:[
+      "Give an opinion: <i>In my view... / I am convinced that... / It seems to me that... / As far as I am concerned...</i>",
+      "Agree: <i>I could not agree more. / That is exactly how I see it. / You have a point there.</i>",
+      "Disagree politely: <i>I see your point, but... / I am not sure I agree. / That may be true, although...</i>",
+      "A writing task scores higher when the opinion is followed by a reason and an example.",
+      "Avoid <i>I think</i> in every sentence. Vary the openers so the reader sees a structure."
+    ],
+    examples:[
+      { en:"In my view, a language is part of a person's identity.", note:"opinion plus claim" },
+      { en:"I see your point, but the cost is still high.", note:"polite disagreement" },
+      { en:"That may be true, although the evidence is thin.", note:"concession" }
+    ],
+    tip:"Opinion, reason, example. Three sentences, full marks for content."
+  },
+  writing:{
+    prompt:"A student from another country is coming to your school for a month. Write a letter (about 180 words) to welcome them, describe two customs they should know about, and ask one question about their own culture.",
+    tips:[
+      "A letter has a greeting, a warm opening, a body and a closing.",
+      "Describe two customs concretely, and explain the reason behind each.",
+      "Use one restrictive and one non-restrictive relative clause.",
+      "Ask a real question that invites an answer.",
+      "Keep the register friendly but correct."
+    ],
+    useful:["I am writing to welcome you to...","Something that may surprise you is...","The reason we... is that...","I would love to know whether..."]
+  },
+  practice:[
+    { u:"Unit 6 - Grammar", q:"The writer ___ book we studied lives in Tangier.", o:["who","which","whose","where"], a:2, w:"Possession takes whose." },
+    { u:"Unit 6 - Grammar", q:"My uncle, ___ works in Agadir, is visiting us.", o:["that","who","which","whose"], a:1, w:"A non-restrictive clause about a person takes who; that is not possible with commas." },
+    { u:"Unit 6 - Grammar", q:"This is the village ___ my grandmother was born.", o:["which","that","where","who"], a:2, w:"A place takes where." },
+    { u:"Unit 6 - Vocabulary", q:"An opinion formed without knowledge is ___.", o:["prejudice","heritage","tolerance","tradition"], a:0, w:"Prejudice judges before knowing." },
+    { u:"Unit 6 - Functions", q:"Which phrase disagrees politely?", o:["You are wrong.","That may be true, although...","No way.","Nonsense."], a:1, w:"Concession plus doubt is polite disagreement." },
+    { u:"Unit 6 - Reading", q:"The passage says a stereotype appears when ___.", o:["a culture is described from outside in one sentence","two cultures meet","a language is lost","older people tell stories"], a:0, w:"The brochure needs a short sentence, and the short sentence is false in detail." }
+  ]
+},
+{
+  id:'u7', n:7, semester:2, title:'Citizenship',
+  lead:'Rights come with duties, and both are practised locally before they mean anything nationally.',
+  reading:{
+    title:'The smallest room', minutes:7,
+    passage:[
+      "Citizenship is usually taught as a list: rights on one side, duties on the other. The list is accurate and it hides the interesting part, which is that rights are only real when someone exercises them, and duties are only real when someone chooses them without being watched.",
+      "A right to clean water means little if nobody reports the pipe that has been leaking for a month. A duty to keep the street clean means little if it depends on a fine. Between the law and the habit there is a space where citizens act or do not act, and most of daily life happens in that space.",
+      "Volunteering is the clearest example. A student who spends two hours a week helping younger children with reading produces a small, measurable good, and learns something no civics lesson can teach: that a public problem is made of ordinary tasks. The same student will later vote, complain, join an association or run for a council seat with a completely different idea of what those words mean.",
+      "There is a risk in the word itself. Citizenship can be used to ask people for unpaid work that a public service should provide. A volunteer is not a substitute for a nurse, a teacher or a cleaner, and an association that replaces a service permanently is a sign that something has been cut, not that the community is generous.",
+      "The useful test is small and practical: can a student name one right she uses every day, and one duty she performs without being asked? If both answers come easily, the lesson has landed."
+    ],
+    questions:[
+      { q:"What does the writer say the list of rights and duties hides?", o:["That laws are useless","That rights are real only when exercised and duties only when chosen","That duties are more important","That citizenship is easy"], a:1, w:"The first paragraph says the list hides the space where citizens act or do not act." },
+      { q:"Which example shows a right that needs action?", o:["A right to travel","A right to clean water that needs a leaking pipe reported","A right to a name","A right to school"], a:1, w:"The text gives the leaking pipe as the example." },
+      { q:"What does the student learn from volunteering, according to the passage?", o:["That public problems are made of ordinary tasks","That school is unnecessary","That the government does nothing","That money solves everything"], a:0, w:"The third paragraph names that lesson explicitly." },
+      { q:"What risk does the writer see in the word citizenship?", o:["It is too political","It can be used to replace paid public services with unpaid work","It is a foreign idea","It is only for adults"], a:1, w:"A volunteer is not a substitute for a nurse or a teacher." },
+      { q:"What is the writer's practical test?", o:["Passing a civics exam","Naming one right you use daily and one duty you perform without being asked","Joining a political party","Reading the constitution"], a:1, w:"The last paragraph gives exactly that test." },
+      { q:"The title refers to ___.", o:["a classroom","the local, everyday scale where citizenship is practised","the national parliament","a small town in the north"], a:1, w:"The smallest room is the everyday space where citizenship happens." }
+    ]
+  },
+  vocab:[
+    { w:"citizen", pos:"noun", d:"a member of a country with rights and duties", e:"Every citizen can vote at eighteen." },
+    { w:"duty", pos:"noun", d:"something you must do", e:"Paying tax is a duty, not a choice." },
+    { w:"right", pos:"noun", d:"something you are allowed to have or do", e:"Education is a right." },
+    { w:"to volunteer", pos:"verb", d:"to work without payment by choice", e:"They volunteer at the local association." },
+    { w:"association", pos:"noun", d:"an organised group with a purpose", e:"The association runs literacy classes." },
+    { w:"to report", pos:"verb", d:"to tell an authority about a problem", e:"He reported the broken street light." },
+    { w:"civic", pos:"adjective", d:"connected with the duties of a citizen", e:"Civic education should be practical." },
+    { w:"solidarity", pos:"noun", d:"support between people", e:"Solidarity during the earthquake was immediate." },
+    { w:"to participate", pos:"verb", d:"to take part in something", e:"Students participate in the clean-up day." },
+    { w:"public service", pos:"phrase", d:"a service provided by the state", e:"Health is a public service." },
+    { w:"accountability", pos:"noun", d:"the duty to explain and accept responsibility", e:"Accountability requires clear budgets." },
+    { w:"to campaign", pos:"verb", d:"to work in an organised way for a change", e:"They campaigned for a safe crossing." }
+  ],
+  grammar:{
+    title:'Gerund and infinitive', minutes:5,
+    body:[
+      "Some verbs take the -ing form: <i>enjoy, avoid, suggest, mind, keep, finish, practise</i>. <i>She suggested meeting on Saturday.</i>",
+      "Some verbs take the infinitive: <i>decide, hope, promise, plan, refuse, manage, offer</i>. <i>They decided to clean the street.</i>",
+      "Some verbs take both with a change of meaning. <i>Stop smoking</i> means give it up; <i>stop to smoke</i> means pause in order to smoke. <i>Remember to lock</i> is a future task; <i>remember locking</i> is a memory.",
+      "After a preposition, always -ing: <i>interested in helping, good at organising, instead of waiting</i>.",
+      "The -ing form can be the subject of a sentence: <i>Volunteering teaches patience.</i>"
+    ],
+    examples:[
+      { en:"He refused to sign the petition.", note:"refuse takes the infinitive" },
+      { en:"They kept cleaning the beach until dark.", note:"keep takes the -ing form" },
+      { en:"I am used to getting up early.", note:"after a preposition: -ing" }
+    ],
+    tip:"Learn the verb with its pattern. A list of ten verbs with patterns is worth more than a rule you cannot apply."
+  },
+  functions:{
+    title:'Expressing certainty and uncertainty', minutes:4,
+    body:[
+      "Certain: <i>I am sure that... / There is no doubt that... / It is certain that... / Without question...</i>",
+      "Almost certain: <i>It is very likely that... / I am fairly confident that...</i>",
+      "Uncertain: <i>I am not sure whether... / It may well be that... / It is possible that... / I doubt that...</i>",
+      "Hedging softens a claim and is normal in academic writing: <i>The evidence suggests that... / It would appear that...</i>",
+      "Do not use <b>must</b> for certainty about the future. Use <i>will certainly</i> or <i>is certain to</i>."
+    ],
+    examples:[
+      { en:"I am certain that the meeting starts at nine.", note:"full certainty" },
+      { en:"It is possible that the decision will be delayed.", note:"uncertainty" },
+      { en:"The results suggest that volunteering helps.", note:"hedged claim in writing" }
+    ],
+    tip:"Match the strength of the phrase to the strength of your evidence. That is what examiners reward."
+  },
+  writing:{
+    prompt:"Your school wants to start a weekly volunteering hour. Write a short article (about 180 words) for the school magazine giving your opinion: two reasons in favour, one difficulty, and a practical proposal.",
+    tips:[
+      "Open with a concrete image of the school, not with a definition.",
+      "Give two reasons, each with a short example.",
+      "Name one real difficulty honestly: time, transport, organisation.",
+      "Propose something practical: who, when, how long.",
+      "Use a gerund as the subject of at least one sentence."
+    ],
+    useful:["Helping others is not...","One difficulty is that...","A practical solution would be...","In my view, the hour is worth more than..."]
+  },
+  practice:[
+    { u:"Unit 7 - Grammar", q:"She suggested ___ the meeting after lunch.", o:["to hold","holding","hold","held"], a:1, w:"Suggest takes the -ing form." },
+    { u:"Unit 7 - Grammar", q:"They decided ___ the broken bench themselves.", o:["repairing","to repair","repair","repaired"], a:1, w:"Decide takes the infinitive." },
+    { u:"Unit 7 - Grammar", q:"He is good at ___ younger students.", o:["help","to help","helping","helped"], a:2, w:"After a preposition, use the -ing form." },
+    { u:"Unit 7 - Vocabulary", q:"The duty to explain and accept responsibility is ___.", o:["accountability","solidarity","tolerance","heritage"], a:0, w:"Accountability is the duty to answer for decisions." },
+    { u:"Unit 7 - Functions", q:"Which sentence expresses uncertainty?", o:["There is no doubt that he will come.","I am not sure whether he will come.","He will certainly come.","It is certain that he will come."], a:1, w:"I am not sure whether expresses uncertainty." },
+    { u:"Unit 7 - Reading", q:"The writer warns that citizenship can be misused to ___.", o:["replace paid public services with unpaid work","raise taxes","close associations","limit voting"], a:0, w:"A volunteer is not a substitute for a nurse, a teacher or a cleaner." }
+  ]
+},
+{
+  id:'u8', n:8, semester:2, title:'International organizations',
+  lead:'Who pays, who decides, who delivers. How to read the work of the UN, its agencies and the NGOs around them.',
+  reading:{
+    title:'Three letters and a budget', minutes:8,
+    passage:[
+      "International organisations are easier to understand once you separate three questions: who pays, who decides, and who delivers. The United Nations is a member-state organisation: its budget comes from governments, and its decisions are taken by governments, with the Security Council holding the strongest votes. Its agencies, such as UNICEF for children, the WHO for health or the WFP for food, deliver programmes in the field.",
+      "The gap between the three questions explains most of the criticism. A government that pays can block a programme it dislikes. A programme that depends on voluntary contributions can be excellent in one country and absent in the next. An agency can be praised for its staff and blamed for the priorities its members set, which are not the same thing.",
+      "Non-governmental organisations work differently. They are private, they raise money from the public and from foundations, and they answer to their own boards. They can move quickly and speak more freely than an agency that belongs to governments. They also compete with each other for the same funding, which can push them towards projects that photograph well.",
+      "Morocco's relationship with these bodies is practical rather than abstract. Agencies provide technical help on water, education and health statistics; Moroccan staff work inside them; Moroccan associations receive small grants and carry out the work. A student who wants to understand the system should follow one programme from the announcement to the village, and notice how many of the words change on the way.",
+      "The exam does not ask you to defend the UN or to attack it. It asks you to describe what an organisation does, who it serves and what limits it. Those three answers fit almost any text you will be given."
+    ],
+    questions:[
+      { q:"What three questions does the writer use to explain international organisations?", o:["Who pays, who decides, who delivers","Who writes, who reads, who corrects","Where, when, how","Who leads, who follows, who leaves"], a:0, w:"The first sentence names the three questions." },
+      { q:"What does the text say about the UN budget and decisions?", o:["They come from private donors","They come from governments, and governments decide","They come from companies","They come from the agencies"], a:1, w:"Member-state organisation: budget from governments, decisions by governments." },
+      { q:"What explains most criticism of these organisations, according to the passage?", o:["The gap between who pays, who decides and who delivers","The number of employees","The language they use","Their buildings"], a:0, w:"The second paragraph names that gap." },
+      { q:"How do NGOs differ from UN agencies?", o:["They are private, raise their own money and answer to their own boards","They are larger","They belong to governments","They cannot work in the field"], a:0, w:"The third paragraph describes private funding and their own boards." },
+      { q:"What risk does the writer name for NGOs?", o:["They are too slow","Competition for funding can push them towards projects that photograph well","They cannot speak freely","They answer to the Security Council"], a:1, w:"The third paragraph names that risk." },
+      { q:"What does the exam question usually ask, according to the last paragraph?", o:["To defend the UN","To describe what an organisation does, who it serves and its limits","To name all the agencies","To compare budgets"], a:1, w:"The last paragraph gives those three answers." }
+    ]
+  },
+  vocab:[
+    { w:"agency", pos:"noun", d:"an organisation that does a particular job", e:"The agency works on child nutrition." },
+    { w:"donor", pos:"noun", d:"a person or country that gives money", e:"Donors met to discuss the programme." },
+    { w:"funding", pos:"noun", d:"money provided for a project", e:"The funding ends next year." },
+    { w:"mandate", pos:"noun", d:"the official authority to do something", e:"The agency has a clear mandate." },
+    { w:"headquarters", pos:"noun", d:"the main office of an organisation", e:"Its headquarters are in Geneva." },
+    { w:"humanitarian", pos:"adjective", d:"concerned with people's basic needs in a crisis", e:"Humanitarian aid arrived within days." },
+    { w:"to implement", pos:"verb", d:"to put a plan into action", e:"The plan was implemented in three regions." },
+    { w:"aid", pos:"noun", d:"help, often money or supplies", e:"Aid was sent after the flood." },
+    { w:"treaty", pos:"noun", d:"a formal agreement between countries", e:"Both countries signed the treaty." },
+    { w:"member state", pos:"phrase", d:"a country that belongs to an organisation", e:"Every member state has one vote in the assembly." },
+    { w:"sustainable", pos:"adjective", d:"able to continue without outside help", e:"The project must become sustainable." },
+    { w:"to coordinate", pos:"verb", d:"to organise people so they work together", e:"The office coordinates the local partners." }
+  ],
+  grammar:{
+    title:'Reported questions and commands', minutes:5,
+    body:[
+      "Reported questions keep statement word order: <i>He asked me where I lived.</i> Not <i>where did I live</i>.",
+      "Yes or no questions take <b>if</b> or <b>whether</b>: <i>She asked whether the report was ready.</i>",
+      "Reported commands use <b>tell + object + to + infinitive</b>: <i>The officer told us to wait outside.</i> Negative: <i>told us not to move.</i>",
+      "Other reporting verbs are more precise: <i>advise, warn, remind, invite, offer, refuse, suggest</i>. <i>They advised us to leave early. He warned us not to cross there.</i>",
+      "The tense moves back as in reported statements: <i>\"Where is the office?\" He asked where the office was.</i>"
+    ],
+    examples:[
+      { en:"The journalist asked whether the funding had been approved.", note:"yes/no question with whether" },
+      { en:"They told the volunteers to register at the gate.", note:"reported command" },
+      { en:"He asked how many countries had signed.", note:"question word, statement order" }
+    ],
+    tip:"Reported question: no auxiliary, no question mark, statement order."
+  },
+  functions:{
+    title:'Defining and explaining in a formal register', minutes:4,
+    body:[
+      "Define: <i>X is a... which... / X refers to... / By X we mean... / X can be defined as...</i>",
+      "Give a reason inside the definition: <i>A donor is a country or institution that provides funding for a programme.</i>",
+      "Formal register avoids contractions and slang: write <i>does not</i>, not <i>doesn't</i>; <i>children</i>, not <i>kids</i>.",
+      "Use the passive when the doer is not the point: <i>The programme was implemented in three regions.</i>",
+      "Link definitions to the text: <i>The agency, that is to say the body responsible for health, ...</i>"
+    ],
+    examples:[
+      { en:"A mandate refers to the official authority an organisation is given.", note:"definition with refers to" },
+      { en:"By humanitarian aid we mean help given to people in a crisis.", note:"definition with by... we mean" },
+      { en:"The treaty, that is to say the formal agreement, was signed in 1994.", note:"rephrasing for clarity" }
+    ],
+    tip:"In a definition question, name the category first, then the difference. A fund is a sum of money kept for a purpose."
+  },
+  writing:{
+    prompt:"Your school is holding a model United Nations day. Write a short report (about 180 words) describing one international organisation: what it does, who funds it, one achievement and one limit.",
+    tips:[
+      "Title, one-line purpose, then two short sections.",
+      "Name the organisation and its category first: agency, fund, NGO.",
+      "Keep one paragraph on funding and decision-making.",
+      "Name one limit honestly, without inventing figures.",
+      "Use the passive at least twice."
+    ],
+    useful:["This report describes...","The organisation is funded by...","One limitation is that...","In conclusion, the body..."]
+  },
+  practice:[
+    { u:"Unit 8 - Grammar", q:"He asked me where I ___.", o:["live","lived","do I live","did I live"], a:1, w:"Reported question: tense back, statement word order." },
+    { u:"Unit 8 - Grammar", q:"She asked ___ the report was ready.", o:["that","whether","what","which"], a:1, w:"Yes or no questions take whether or if." },
+    { u:"Unit 8 - Grammar", q:"The officer told us ___ outside.", o:["wait","to wait","waiting","waited"], a:1, w:"Reported command: tell + object + to + infinitive." },
+    { u:"Unit 8 - Vocabulary", q:"The official authority to act is a ___.", o:["mandate","treaty","donor","quota"], a:0, w:"A mandate is the authority given to an organisation." },
+    { u:"Unit 8 - Functions", q:"Which is the most formal definition?", o:["A donor is like, someone who gives money.","A donor is a country or institution that provides funding.","Donors give cash, you know.","A donor gives stuff."], a:1, w:"Category plus difference, no contractions, formal vocabulary." },
+    { u:"Unit 8 - Reading", q:"According to the passage, a programme that depends on voluntary contributions can ___.", o:["be excellent in one country and absent in the next","never work","always be fair","replace governments"], a:0, w:"The second paragraph names that inconsistency." }
+  ]
+},
+{
+  id:'u9', n:9, semester:2, title:'Advances in science and technology',
+  lead:'What a tool changes besides the task it was built for, and how to write about it without advertising it.',
+  reading:{
+    title:'The second effect', minutes:8,
+    passage:[
+      "Every technology has two effects. The first is the one in the advertisement: a phone lets you call, a vaccine prevents a disease, a water pump brings water closer. The second effect is the change in behaviour that follows, and it is usually the one that decides whether the tool is good for us.",
+      "Mobile money is a clear case. The first effect is that a payment can be sent without a bank branch. The second effect is that a market trader in a small town can keep a record of sales, borrow against it, and stop carrying cash home at night. The same tool also makes it easier to spend money that was meant for something else, and a family budget can disappear in small transfers that nobody notices.",
+      "Artificial intelligence is at the same stage. Its first effect is speed: text summarised, images generated, code suggested. Its second effect is a change in what people are willing to learn. If a tool writes a paragraph in two seconds, the student who no longer writes paragraphs loses the ability to think in them, and that ability was the point of the exercise, not the paragraph.",
+      "The honest way to describe a technology in an exam is to give both effects, then name who gains and who loses. A machine that replaces a task does not replace a person in the same movement: it changes the price of a skill, and the person who held that skill must move to another one.",
+      "None of this argues for refusing tools. It argues for asking the second question every time: what will this change in the way I behave? That question is cheap, it takes ten seconds, and almost nobody asks it before the tool is already in the pocket."
+    ],
+    questions:[
+      { q:"What is the second effect of a technology?", o:["Its price","The change in behaviour that follows it","Its warranty","The advertisement"], a:1, w:"The first paragraph defines the second effect as the change in behaviour." },
+      { q:"Which second effect of mobile money does the text name?", o:["Traders can record sales and borrow against them","Phones become cheaper","Banks close","People stop working"], a:0, w:"The second paragraph gives the trader's record and the risk of unnoticed spending." },
+      { q:"What does the writer say is lost when a student stops writing paragraphs?", o:["Handwriting","The ability to think in paragraphs","Vocabulary","Grammar rules"], a:1, w:"The third paragraph says the ability to think in paragraphs was the point." },
+      { q:"How does the writer suggest describing a technology in an exam?", o:["By listing its features","By giving both effects and naming who gains and who loses","By praising it","By refusing it"], a:1, w:"The fourth paragraph gives that structure." },
+      { q:"What does the text say a machine replaces?", o:["A person completely","The price of a skill, not the person in the same movement","Nothing at all","Only factories"], a:1, w:"It changes the price of a skill; the person must move to another." },
+      { q:"What question does the writer recommend asking?", o:["How much does it cost?","What will this change in the way I behave?","Who made it?","Is it new?"], a:1, w:"The last paragraph gives that question." }
+    ]
+  },
+  vocab:[
+    { w:"innovation", pos:"noun", d:"a new idea, method or product", e:"The prize rewards innovation in water saving." },
+    { w:"device", pos:"noun", d:"a machine made for a purpose", e:"The device measures humidity." },
+    { w:"breakthrough", pos:"noun", d:"an important discovery", e:"The treatment was a real breakthrough." },
+    { w:"artificial intelligence", pos:"phrase", d:"computer systems that perform tasks needing intelligence", e:"Artificial intelligence is used in the clinic." },
+    { w:"automation", pos:"noun", d:"the use of machines to do work", e:"Automation changed the factory in two years." },
+    { w:"digital divide", pos:"phrase", d:"the gap between people with and without access to technology", e:"The digital divide affects rural schools." },
+    { w:"to upgrade", pos:"verb", d:"to improve to a newer version", e:"They upgraded the lab computers." },
+    { w:"reliable", pos:"adjective", d:"able to be trusted to work", e:"The connection is not reliable in the valley." },
+    { w:"to replace", pos:"verb", d:"to take the place of something", e:"The pump replaced the old well." },
+    { w:"data", pos:"noun", d:"facts and numbers collected for analysis", e:"The data show a clear seasonal pattern." },
+    { w:"privacy", pos:"noun", d:"the right to keep personal information private", e:"Privacy settings were changed without warning." },
+    { w:"efficiency", pos:"noun", d:"working well without waste", e:"Drip irrigation improved efficiency." }
+  ],
+  grammar:{
+    title:'Future perfect', minutes:5,
+    body:[
+      "The future perfect describes something finished before a moment in the future: <i>By 2030 the clinic will have treated ten thousand patients.</i> Form: <b>will have + past participle</b>.",
+      "Use <b>by</b> and <b>by the time</b> with it, not <b>until</b>. <i>By June</i> means before June; <i>until June</i> means continuing to June.",
+      "The continuous form is <b>will have been + -ing</b>: <i>By next year he will have been working here for a decade.</i>",
+      "The negative and question forms follow the modal: <i>They will not have finished by Friday. Will you have sent it by then?</i>",
+      "Do not confuse it with the future simple. <i>I will finish it</i> is a promise; <i>I will have finished it by Friday</i> is a deadline."
+    ],
+    examples:[
+      { en:"By the end of the month, the team will have tested the device.", note:"finished before a future point" },
+      { en:"She will have been teaching for twenty years in June.", note:"duration up to a future point" },
+      { en:"They will not have installed the system before the exam.", note:"negative future perfect" }
+    ],
+    tip:"Future perfect answers the question: what will already be done by then?"
+  },
+  functions:{
+    title:'Expressing lack of understanding and asking for clarification', minutes:4,
+    body:[
+      "Say you did not follow: <i>I am sorry, I did not quite catch that. / I am not sure I follow. / Could you say that again, please?</i>",
+      "Ask for clarification of a word: <i>What do you mean by...? / Could you explain what X refers to?</i>",
+      "Check your own understanding: <i>So, if I understand correctly, ...? / Do you mean that...?</i>",
+      "Ask for an example: <i>Could you give an example of that?</i> This is the most useful sentence in a language class.",
+      "Never pretend to understand. One question saves ten minutes of confusion."
+    ],
+    examples:[
+      { en:"Sorry, I did not catch the last part.", note:"asking for repetition" },
+      { en:"What do you mean by automation exactly?", note:"asking for a definition" },
+      { en:"So, if I understand correctly, the device measures humidity?", note:"checking understanding" }
+    ],
+    tip:"Checking understanding with 'so, do you mean...?' is polite and shows you were listening."
+  },
+  writing:{
+    prompt:"Your school magazine is preparing a page on technology in the classroom. Write an article (about 180 words) describing one technology, its first effect and its second effect, and give your opinion on whether it helps students.",
+    tips:[
+      "Describe the tool in one sentence, then split the article into two effects.",
+      "Use the future perfect once to make a prediction with a date.",
+      "Name who gains and who loses.",
+      "Give your opinion in the last paragraph, with one reason.",
+      "No invented statistics or product names."
+    ],
+    useful:["The first effect is obvious:...","What changes, however, is...","By 2030, schools will have...","In my view, the tool is only as good as..."]
+  },
+  practice:[
+    { u:"Unit 9 - Grammar", q:"By June, they ___ the new system.", o:["will install","will have installed","have installed","installed"], a:1, w:"Finished before a future point: will have + past participle." },
+    { u:"Unit 9 - Grammar", q:"In May she ___ here for ten years.", o:["will be working","will have been working","works","has worked"], a:1, w:"Duration up to a future point: will have been + -ing." },
+    { u:"Unit 9 - Grammar", q:"We ___ the report before the meeting.", o:["will not have finished","will not finishing","do not finish","not finish"], a:0, w:"Negative future perfect: will not have + participle." },
+    { u:"Unit 9 - Vocabulary", q:"The gap between people with and without access to technology is the ___.", o:["digital divide","breakthrough","efficiency","privacy"], a:0, w:"That gap is called the digital divide." },
+    { u:"Unit 9 - Functions", q:"Which sentence checks your own understanding?", o:["I do not care.","So, do you mean the device measures humidity?","Repeat.","That is wrong."], a:1, w:"Checking with so, do you mean... is the polite pattern." },
+    { u:"Unit 9 - Reading", q:"The passage argues that a machine that replaces a task ___.", o:["replaces the person at once","changes the price of a skill","changes nothing","should be banned"], a:1, w:"It changes the price of a skill, and the person must move to another." }
+  ]
+},
+{
+  id:'u10', n:10, semester:2, title:'Brain drain',
+  lead:'When the best-trained people leave, what is lost, what is sent back, and what a country can do about it.',
+  reading:{
+    title:'The return ticket', minutes:8,
+    passage:[
+      "Brain drain is the departure of highly trained people from the country that paid for their training. A doctor who studies in Rabat and works in a hospital in another country takes with her a decade of public investment, and the country that receives her receives it free.",
+      "The usual argument stops there, and it stops too early. Migration also sends money home. Remittances from Moroccans abroad are one of the largest sources of foreign currency in the economy, and they support households directly, without an intermediary. The same movement that removes a nurse also pays for a brother's studies.",
+      "A second complication is that the drain is not spread evenly. It is heaviest in health, engineering and computing, and within those fields it is heaviest among the most experienced. A hospital that loses two anaesthetists does not lose two employees; it loses a service that cannot be replaced in a month.",
+      "Countries have tried three answers. The first is to make staying more attractive, with better equipment, clearer promotion and a salary that allows a family to live. The second is to accept the movement and organise it, with agreements that let people leave and return without losing their place, and with diaspora networks that teach, invest and mentor from a distance. The third is to train more people than the country needs, which works only if the training is genuinely cheap and the loss is planned rather than suffered.",
+      "For a student planning to leave, none of this is a moral accusation. It is a description of a trade-off. The useful question is what would make a return possible in five years: a recognised qualification, a network kept alive, and one concrete project waiting. Without those three, the return ticket is a wish."
+    ],
+    questions:[
+      { q:"How does the text define brain drain?", o:["Any migration","The departure of highly trained people from the country that paid for their training","Students going abroad for a year","Tourism"], a:1, w:"The first paragraph gives that definition." },
+      { q:"What does the writer say the usual argument ignores?", o:["The cost of travel","Remittances and their effect on households","The weather","The number of universities"], a:1, w:"Migration also sends money home, which supports households directly." },
+      { q:"Where is the drain heaviest, according to the text?", o:["In agriculture","In health, engineering and computing, and among the most experienced","In teaching only","Among new graduates only"], a:1, w:"The third paragraph names those fields and experience levels." },
+      { q:"Which of the three answers does the text describe as organising the movement?", o:["Paying everyone more","Agreements that allow leaving and returning, and diaspora networks","Closing the borders","Training fewer people"], a:1, w:"The second answer accepts the movement and organises it." },
+      { q:"What condition does the text attach to training more people than needed?", o:["It always works","It works only if training is cheap and the loss is planned","It is illegal","It is the only solution"], a:1, w:"The fourth paragraph attaches that condition." },
+      { q:"What three things would make a return possible in five years?", o:["A recognised qualification, a network kept alive, one concrete project","Money, a car, a house","A passport, a visa, a ticket","A degree, a job, a family"], a:0, w:"The last paragraph names exactly those three." }
+    ]
+  },
+  vocab:[
+    { w:"brain drain", pos:"noun", d:"the emigration of highly trained people", e:"Brain drain is heaviest in medicine." },
+    { w:"migration", pos:"noun", d:"movement of people to another place", e:"Migration changes both countries." },
+    { w:"remittances", pos:"noun", d:"money sent home by people working abroad", e:"Remittances support many households." },
+    { w:"skilled worker", pos:"phrase", d:"a worker with special training", e:"A skilled worker is hard to replace." },
+    { w:"diaspora", pos:"noun", d:"people from one country living in others", e:"The diaspora invests in local projects." },
+    { w:"to emigrate", pos:"verb", d:"to leave your country to live elsewhere", e:"He emigrated after his residency." },
+    { w:"to immigrate", pos:"verb", d:"to come into a country to live", e:"She immigrated with a work contract." },
+    { w:"shortage", pos:"noun", d:"a situation where there is not enough", e:"There is a shortage of nurses in the region." },
+    { w:"incentive", pos:"noun", d:"something that encourages you to act", e:"Housing is an incentive to stay." },
+    { w:"to retain", pos:"verb", d:"to keep someone or something", e:"The hospital struggles to retain staff." },
+    { w:"qualification", pos:"noun", d:"an exam or training that fits you for work", e:"Her qualification is recognised abroad." },
+    { w:"trade-off", pos:"noun", d:"a balance between two things you cannot both have fully", e:"Leaving is a trade-off, not a betrayal." }
+  ],
+  grammar:{
+    title:'Linking words: cause, effect, purpose and concession', minutes:5,
+    body:[
+      "Cause: <b>because, since, as, because of, due to, owing to</b>. <i>Because</i> takes a clause; <i>because of</i> takes a noun: <i>because of the shortage</i>.",
+      "Effect: <b>so, therefore, as a result, consequently, which leads to</b>. <i>The hospital lost two doctors, so the service closed.</i>",
+      "Purpose: <b>to, in order to, so as to, so that</b>. <i>So that</i> takes a clause with can or could: <i>so that families could stay</i>.",
+      "Concession: <b>although, even though, though, despite, in spite of, however</b>. <i>Although</i> takes a clause; <i>despite</i> takes a noun or -ing: <i>despite the salary</i>, <i>despite earning more</i>.",
+      "Never write <i>despite of</i> or <i>although of</i>. Choose the word by what follows it: clause or noun."
+    ],
+    examples:[
+      { en:"Many nurses leave because of the working conditions.", note:"because of plus noun" },
+      { en:"The service closed, as a result of which two villages lost cover.", note:"effect with a relative link" },
+      { en:"Despite the higher salary, he returned home.", note:"concession plus noun" }
+    ],
+    tip:"Look at the words after the gap. Clause means although, because, so that. Noun or -ing means despite, because of, in spite of."
+  },
+  functions:{
+    title:'Cause and effect in writing', minutes:4,
+    body:[
+      "Name the cause, then the effect, in that order, unless you want the effect first for emphasis.",
+      "Use a variety of links, not the same one four times: because, since, due to, as a result, consequently, which leads to.",
+      "Separate immediate effects from long-term ones: <i>In the short term... In the long run...</i>",
+      "Avoid <i>because</i> twice in one sentence. Split it or use a noun phrase.",
+      "In a writing task, one clear causal chain with a real example scores better than five unconnected reasons."
+    ],
+    examples:[
+      { en:"Since training is expensive, many graduates leave after qualifying.", note:"cause first" },
+      { en:"The region lost two surgeons; consequently, the waiting list doubled.", note:"effect with consequently" },
+      { en:"In the long run, the diaspora network may bring the skills back.", note:"long-term effect" }
+    ],
+    tip:"A causal chain, A leads to B, B leads to C, is the strongest paragraph in an argumentative essay."
+  },
+  writing:{
+    prompt:"Your school magazine is preparing a debate: should a country try to keep its trained people, or accept migration and organise it? Write an article (about 180 words) giving your view, with two arguments and one counter-argument answered.",
+    tips:[
+      "State the question in your own words in the first line.",
+      "Give two arguments for your side, each with a link word of cause or effect.",
+      "Answer one counter-argument directly: it is true that..., however...",
+      "Use one concession clause with despite or although.",
+      "End with a specific proposal, not a slogan."
+    ],
+    useful:["The question is whether...","It is true that..., however...","As a result,...","A realistic policy would be to..."]
+  },
+  practice:[
+    { u:"Unit 10 - Grammar", q:"___ the shortage of nurses, the hospital reduced its service.", o:["Because","Because of","Although","So"], a:1, w:"A noun phrase follows, so because of." },
+    { u:"Unit 10 - Grammar", q:"___ he had a good salary, he decided to return.", o:["Despite","Although","Because of","Due to"], a:1, w:"A clause follows, so although." },
+    { u:"Unit 10 - Grammar", q:"They offered housing ___ staff would stay longer.", o:["so that","despite","because of","in spite of"], a:0, w:"Purpose with a clause takes so that." },
+    { u:"Unit 10 - Vocabulary", q:"Money sent home by people working abroad is called ___.", o:["remittances","incentives","qualifications","tariffs"], a:0, w:"Remittances are transfers sent home by migrants." },
+    { u:"Unit 10 - Functions", q:"Which sentence expresses an effect?", o:["Since training is expensive...","As a result, the waiting list doubled.","Despite the cost...","In order to keep staff..."], a:1, w:"As a result introduces an effect." },
+    { u:"Unit 10 - Reading", q:"The passage describes leaving as ___.", o:["a betrayal","a trade-off","a crime","a mistake"], a:1, w:"For a student planning to leave, it is a description of a trade-off." }
+  ]
+}
+];
+
+/* Extra practice bank: added to the general exercise pool in app.js. */
+const BANK = [
+  { u:"Grammar", q:"By the time we arrived, the film ___.", o:["already started","had already started","has already started","was already starting"], a:1, w:"Earlier than another past action: past perfect." },
+  { u:"Grammar", q:"She ___ in the same office for six years when she resigned.", o:["worked","had been working","has been working","works"], a:1, w:"Duration up to a past moment: past perfect continuous." },
+  { u:"Grammar", q:"The letters ___ yesterday morning.", o:["posted","were posted","have posted","are posting"], a:1, w:"The action matters, not the doer, and the time is past: past simple passive." },
+  { u:"Grammar", q:"The results ___ before the end of the month.", o:["must publish","must be published","must to publish","must been published"], a:1, w:"Modal passive: must + be + past participle." },
+  { u:"Grammar", q:"If I ___ about the deadline, I would have applied.", o:["knew","had known","know","would know"], a:1, w:"Third conditional: if + had + past participle." },
+  { u:"Grammar", q:"If I ___ you, I would ask for a second opinion.", o:["am","was","were","would be"], a:2, w:"Second conditional advice uses were with all persons." },
+  { u:"Grammar", q:"I wish I ___ more attention in the first term.", o:["paid","had paid","pay","would pay"], a:1, w:"Regret about the past takes the past perfect." },
+  { u:"Grammar", q:"He asked me whether I ___ the message.", o:["receive","had received","did receive","have received"], a:1, w:"Reported question: the tense moves back." },
+  { u:"Grammar", q:"The teacher told us ___ the introduction.", o:["rewrite","to rewrite","rewriting","rewrote"], a:1, w:"Reported command: tell + object + to + infinitive." },
+  { u:"Grammar", q:"You ___ bring an umbrella; it never rains here in July.", o:["mustn't","don't have to","shouldn't","can't"], a:1, w:"No obligation, not prohibition." },
+  { u:"Grammar", q:"We ___ leave the room before the invigilator said so.", o:["mustn't","weren't allowed to","didn't have to","shouldn't"], a:1, w:"Past permission uses were not allowed to." },
+  { u:"Grammar", q:"By next September, she ___ her degree.", o:["will finish","will have finished","has finished","finishes"], a:1, w:"Finished before a future point: future perfect." },
+  { u:"Grammar", q:"The village ___ I grew up has changed completely.", o:["which","that","where","who"], a:2, w:"A place takes where." },
+  { u:"Grammar", q:"The novel, ___ was published in 1990, is still popular.", o:["that","which","who","whose"], a:1, w:"A non-restrictive clause about a thing takes which." },
+  { u:"Grammar", q:"She enjoys ___ short stories in English.", o:["to read","reading","read","reads"], a:1, w:"Enjoy takes the -ing form." },
+  { u:"Grammar", q:"They managed ___ the problem before the exam.", o:["solving","to solve","solve","solved"], a:1, w:"Manage takes the infinitive." },
+  { u:"Grammar", q:"I am used to ___ up early for school.", o:["get","getting","got","to get"], a:1, w:"After a preposition, the -ing form." },
+  { u:"Grammar", q:"___ the rain, the match continued.", o:["Although","Despite","Because","So"], a:1, w:"A noun follows, so despite." },
+  { u:"Grammar", q:"He studied every night ___ he could pass the exam.", o:["so that","despite","because of","although"], a:0, w:"Purpose with a clause takes so that." },
+  { u:"Grammar", q:"The shop was closed, ___ we went to the market.", o:["although","so","because","despite"], a:1, w:"An effect follows, so use so." },
+  { u:"Grammar", q:"She has lived in Fes ___ 2018.", o:["for","since","during","ago"], a:1, w:"Since goes with a starting point; for with a length of time." },
+  { u:"Grammar", q:"Neither the teacher ___ the students were ready.", o:["or","nor","and","but"], a:1, w:"Neither pairs with nor." },
+  { u:"Vocabulary", q:"Choose the correct collocation: ___ a decision.", o:["do","make","take","have"], a:1, w:"You make a decision." },
+  { u:"Vocabulary", q:"Choose the correct collocation: ___ an effort.", o:["do","make","take","put"], a:1, w:"You make an effort." },
+  { u:"Vocabulary", q:"Choose the correct collocation: ___ progress.", o:["do","make","take","get"], a:1, w:"You make progress." },
+  { u:"Vocabulary", q:"The noun from 'succeed' is ___.", o:["success","successful","successfully","succeeding"], a:0, w:"Success is the noun; successful is the adjective." },
+  { u:"Vocabulary", q:"The adjective from 'care' meaning 'showing attention' is ___.", o:["careless","careful","caring","carefree"], a:1, w:"Careful means taking attention; careless means not." },
+  { u:"Vocabulary", q:"'Generate' is closest in meaning to ___.", o:["produce","destroy","reduce","repair"], a:0, w:"To generate is to produce." },
+  { u:"Vocabulary", q:"'Reluctant' means ___.", o:["willing","unwilling","ready","eager"], a:1, w:"Reluctant means not willing." },
+  { u:"Vocabulary", q:"The opposite of 'scarce' is ___.", o:["rare","abundant","limited","short"], a:1, w:"Scarce means limited; abundant means plentiful." },
+  { u:"Vocabulary", q:"A word that means the same as another is a ___.", o:["synonym","antonym","homonym","acronym"], a:0, w:"Synonyms share a meaning." },
+  { u:"Vocabulary", q:"The prefix in 'misunderstand' means ___.", o:["again","wrongly","before","too much"], a:1, w:"Mis- means wrongly, as in mistake, misread." },
+  { u:"Vocabulary", q:"The suffix in 'hopeless' means ___.", o:["full of","without","again","small"], a:1, w:"-less means without." },
+  { u:"Vocabulary", q:"'To hand in' work means to ___.", o:["give it to the teacher","copy it","hide it","lose it"], a:0, w:"Hand in is to submit finished work." },
+  { u:"Vocabulary", q:"'To put off' a meeting means to ___.", o:["cancel it","postpone it","attend it","shorten it"], a:1, w:"Put off means postpone." },
+  { u:"Vocabulary", q:"'To give up' means to ___.", o:["stop trying","start again","stand up","hand over"], a:0, w:"Give up is to stop trying." },
+  { u:"Vocabulary", q:"A person who studies a subject deeply and knows it well is an ___.", o:["expert","amateur","opponent","audience"], a:0, w:"An expert has deep knowledge of a field." },
+  { u:"Vocabulary", q:"'Nevertheless' is closest in meaning to ___.", o:["however","therefore","moreover","because"], a:0, w:"Nevertheless introduces a contrast, like however." },
+  { u:"Vocabulary", q:"'As a result' introduces ___.", o:["a cause","an effect","an example","a definition"], a:1, w:"As a result introduces the effect." },
+  { u:"Vocabulary", q:"A 'deadline' is ___.", o:["the time by which work must be finished","the end of a road","a type of exam","a school rule"], a:0, w:"A deadline is a time limit." },
+  { u:"Vocabulary", q:"'Evidence' in an argument means ___.", o:["an opinion","facts that support a claim","a conclusion","an example of bad writing"], a:1, w:"Evidence supports a claim with facts." },
+  { u:"Vocabulary", q:"'To summarise' means to ___.", o:["give the main points briefly","translate word for word","add detail","copy the text"], a:0, w:"Summarising gives the main points in short form." },
+  { u:"Functions", q:"A friend asks: 'Could you help me with this exercise?' A polite refusal with a reason is:", o:["No.","I am afraid I cannot, I have to leave now.","Why should I?","You never help me."], a:1, w:"I am afraid plus a reason is the polite pattern." },
+  { u:"Functions", q:"Which sentence offers to help?", o:["Shall I carry that for you?","You must carry that.","Carry that.","That is heavy."], a:0, w:"Shall I...? is a standard offer." },
+  { u:"Functions", q:"Your friend says: 'I got the scholarship.' The best response is:", o:["I am sorry to hear that.","That is wonderful news.","It does not matter.","Are you sure?"], a:1, w:"Good news calls for a positive response." },
+  { u:"Functions", q:"Which sentence expresses regret?", o:["I wish I had listened to the advice.","I will listen next time.","You should listen.","I am listening."], a:0, w:"Wish plus past perfect expresses regret about the past." },
+  { u:"Functions", q:"Which sentence is a formal complaint?", o:["This is rubbish.","I would like to complain about the delay.","You people are useless.","Fix it now."], a:1, w:"I would like to complain about is the formal opener." },
+  { u:"Functions", q:"Which sentence apologises and offers a repair?", o:["Sorry.","I do apologise for the mistake, I will correct it today.","It was not my fault.","Mistakes happen."], a:1, w:"An apology with a repair is complete." },
+  { u:"Functions", q:"'You had better see a doctor.' This expresses ___.", o:["a weak suggestion","strong advice","permission","a request"], a:1, w:"Had better is strong advice, close to a warning." },
+  { u:"Functions", q:"'Would you mind closing the door?' The correct answer is:", o:["No, I mind.","Not at all.","Yes, I close it.","I would mind."], a:1, w:"Not at all accepts the request." },
+  { u:"Functions", q:"'As far as I am concerned' introduces ___.", o:["an opinion","a complaint","an apology","a definition"], a:0, w:"It is a formal way to introduce your opinion." },
+  { u:"Functions", q:"Which sentence expresses certainty?", o:["It may be true.","There is no doubt that she will come.","I am not sure.","Perhaps."], a:1, w:"There is no doubt that expresses full certainty." },
+  { u:"Functions", q:"Which sentence asks for clarification?", o:["What do you mean by 'sustainable'?","That is wrong.","I know that.","Say it louder."], a:0, w:"What do you mean by...? asks for a definition." },
+  { u:"Functions", q:"'In other words' is used to ___.", o:["give an example","restate an idea more clearly","contradict yourself","end a paragraph"], a:1, w:"It restates the same idea in clearer words." },
+  { u:"Functions", q:"Which is the most formal way to define something?", o:["It is like a thing that...","A fund is a sum of money kept for a particular purpose.","You know, money stuff.","It means something with money."], a:1, w:"Category plus specific difference is the formal definition." },
+  { u:"Functions", q:"Which sentence gives an example?", o:["For instance, solar panels now power the school.","Solar panels are expensive.","Solar panels exist.","I like solar panels."], a:0, w:"For instance introduces an example." },
+  { u:"Functions", q:"Which sentence concedes a point before disagreeing?", o:["You are wrong.","That may be true, but the cost remains a problem.","I agree completely.","Never."], a:1, w:"Concession then contrast is the polite disagreement pattern." },
+  { u:"Functions", q:"'I am not sure I follow.' This means ___.", o:["I disagree","I did not understand","I agree","I am tired"], a:1, w:"Not follow means not understand." },
+  { u:"Functions", q:"Which opener suits a formal email to a school director?", o:["Hey,","Dear Mr El Amrani,","Hi there,","Yo,"], a:1, w:"A formal email opens with Dear plus the name." },
+  { u:"Functions", q:"'I am writing with regard to your advertisement.' This is ___.", o:["a formal opening","a conclusion","a complaint","an apology"], a:0, w:"With regard to is a formal way to name the subject." },
+  { u:"Functions", q:"Which sentence offers a suggestion politely?", o:["You must change it.","Why don't we start with the reading?","Change it now.","It is wrong."], a:1, w:"Why don't we...? is a polite suggestion." },
+  { u:"Functions", q:"'I would rather not, if you do not mind.' This is ___.", o:["a refusal","an acceptance","a question","a complaint"], a:0, w:"I would rather not is a polite refusal." }
+];
+
+/* Every unit's practice questions also feed the general pool. */
+UNITS.forEach(function (u) { u.practice.forEach(function (p) { QUIZ.push(p); }); });
+QUIZ.push.apply(QUIZ, BANK);
+
+/* Keep the pool clean: the same question text should appear only once. */
+(function () {
+  var seen = {}, out = [];
+  QUIZ.forEach(function (q) { if (!seen[q.q]) { seen[q.q] = 1; out.push(q); } });
+  QUIZ.length = 0;
+  Array.prototype.push.apply(QUIZ, out);
+})();

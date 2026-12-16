@@ -1,8 +1,17 @@
-/* build 3 - deploy refresh */
+/* build 4 - syllabus units, bigger exercise bank, real icons */
 /* BAC Anglais - a small offline study app. No account, no server: everything stays in this browser. */
 
 const KEY = 'bac-anglais-v1';
 const DAY = 86400000;
+/* The word deck: the general list plus every unit's vocabulary, without duplicates. */
+const DECK = (function () {
+  const seen = {}, out = [];
+  const add = (v) => { if (v && v.w && !seen[v.w]) { seen[v.w] = 1; out.push(v); } };
+  VOCAB.forEach(add);
+  UNITS.forEach((u) => u.vocab.forEach(add));
+  return out;
+})();
+
 
 let state = load();
 
@@ -59,7 +68,7 @@ function cardFor(id) {
 }
 function dueCount() {
   const now = Date.now();
-  return VOCAB.filter((v) => { const c = state.v[v.w]; return !c || !c.reps || c.due <= now; }).length;
+  return DECK.filter((v) => { const c = state.v[v.w]; return !c || !c.reps || c.due <= now; }).length;
 }
 
 /* ---------- helpers ---------- */
@@ -85,11 +94,12 @@ function toast(msg) {
 }
 
 /* ---------- navigation ---------- */
-const VIEWS = ['home', 'lessons', 'practice', 'listen', 'speak', 'words', 'games', 'exam'];
+const VIEWS = ['home', 'units', 'unit', 'lessons', 'practice', 'listen', 'speak', 'words', 'games', 'exam'];
 function go(view) {
   VIEWS.forEach((v) => { const s = document.getElementById('view-' + v); if (s) s.hidden = v !== view; });
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
   window.scrollTo(0, 0);
+  if (view === 'units') renderUnits();
   if (view === 'words') renderWords();
   if (view === 'home') renderHome();
   if (view === 'games') renderGames();
@@ -249,16 +259,16 @@ function record(id, btn) {
 let wordSession = null;
 
 function seedCards() {
-  if (state.seeded) return;
-  VOCAB.forEach((v) => { if (!state.v[v.w]) state.v[v.w] = { S: 0, D: 0, reps: 0, lapses: 0, last: 0, due: 0 }; });
-  state.seeded = true; save();
+  let added = false;
+  DECK.forEach((v) => { if (!state.v[v.w]) { state.v[v.w] = { S: 0, D: 0, reps: 0, lapses: 0, last: 0, due: 0 }; added = true; } });
+  if (added || !state.seeded) { state.seeded = true; save(); }
 }
 
 function pickCard() {
   const now = Date.now();
-  const due = VOCAB.filter((v) => { const c = state.v[v.w]; return !c || !c.reps || c.due <= now; });
+  const due = DECK.filter((v) => { const c = state.v[v.w]; return !c || !c.reps || c.due <= now; });
   if (!due.length) return null;
-  const fresh = due.filter((v) => !state.v[v.w].reps);
+  const fresh = due.filter((v) => !(state.v[v.w] && state.v[v.w].reps));
   return (fresh.length ? fresh : due)[Math.floor(Math.random() * (fresh.length ? fresh.length : due.length))];
 }
 
@@ -266,11 +276,11 @@ function renderWords() {
   seedCards();
   const box = $('#words');
   const due = dueCount();
-  const learned = VOCAB.filter((v) => state.v[v.w] && state.v[v.w].reps).length;
+  const learned = DECK.filter((v) => state.v[v.w] && state.v[v.w].reps).length;
   box.innerHTML = `<div class="card"><div class="statbar">
       <div class="stat"><b>${due}</b><span>due now</span></div>
       <div class="stat"><b>${learned}</b><span>in the schedule</span></div>
-      <div class="stat"><b>${VOCAB.length}</b><span>words in the deck</span></div>
+      <div class="stat"><b>${DECK.length}</b><span>words in the deck</span></div>
     </div><p class="muted">The scheduler is FSRS: it estimates when you would forget each word and brings it back just before that. Rate honestly, the timing depends on it.</p>
     <button class="btn" id="start-words">${due ? 'Review now' : 'Nothing due - review anyway'}</button></div><div id="word-card"></div>`;
   $('#start-words').addEventListener('click', () => { wordSession = true; nextWord(); });
@@ -312,6 +322,119 @@ function nextWord() {
     state.v[v.w] = review(state.v[v.w], parseInt(b.dataset.g, 10));
     save(); nextWord();
   }));
+}
+
+/* ---------- units (syllabus coverage) ---------- */
+function renderUnits() {
+  const wrap = $('#unit-list');
+  if (!wrap) return;
+  const opened = state.units || {};
+  wrap.innerHTML = `<p class="muted">Ten units in the order they are taught. Each one has a reading with comprehension questions, a vocabulary set that goes into the Words deck, a grammar point, a function, a writing task and its own practice set.</p>` +
+    UNITS.map((u) => `<article class="card">
+        <p class="unit-n">Unit ${u.n}<span class="sem">Semester ${u.semester}</span></p>
+        <h4>${esc(u.title)}</h4>
+        <p class="muted">${esc(u.lead)}</p>
+        <p class="muted">${u.reading.minutes} min reading &middot; ${u.vocab.length} words &middot; ${u.practice.length} practice questions${opened[u.id] ? ' &middot; <span class="ok">opened</span>' : ''}</p>
+        <div class="row-actions">
+          <button class="btn small" data-unit="${u.id}">Open unit ${u.n}</button>
+          <button class="mini" data-practise="${u.id}">Practise this unit</button>
+        </div>
+      </article>`).join('');
+  wrap.querySelectorAll('[data-unit]').forEach((b) => b.addEventListener('click', () => openUnit(b.dataset.unit)));
+  wrap.querySelectorAll('[data-practise]').forEach((b) => b.addEventListener('click', () => startUnitQuiz(b.dataset.practise)));
+}
+
+function lessonBlock(l, label) {
+  return `<div class="card lesson"><p class="unit">${label}</p><h4>${esc(l.title)}</h4>
+    <p class="muted">${l.minutes} min read</p>
+    ${l.body.map((p) => `<p>${p}</p>`).join('')}
+    <div class="ex">${l.examples.map((e) => `<div class="ex-row"><span class="en">${esc(e.en)}</span><span class="note">${esc(e.note)}</span><button class="mini" data-say="${esc(e.en)}">Listen</button></div>`).join('')}</div>
+    <p class="tip"><b>Tip:</b> ${esc(l.tip)}</p></div>`;
+}
+
+function questionHTML(q, id) {
+  return `<div class="examq"><p class="muted">${esc(q.u)}</p><p><b>${esc(q.q)}</b></p>
+    <div class="opts">${q.o.map((o, k) => `<button class="opt" data-qid="${id}" data-k="${k}">${esc(o)}</button>`).join('')}</div>
+    <div class="fb" id="fb-${id}" hidden></div></div>`;
+}
+
+function wireQuestions(container, list, prefix) {
+  container.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.qid, k = parseInt(b.dataset.k, 10);
+    const i = parseInt(id.slice(prefix.length), 10);
+    const q = list[i];
+    if (!q) return;
+    container.querySelectorAll(`.opt[data-qid="${id}"]`).forEach((x) => {
+      const kk = parseInt(x.dataset.k, 10);
+      if (kk === q.a) x.classList.add('right'); else if (kk === k) x.classList.add('wrong');
+      x.disabled = true;
+    });
+    const fb = document.getElementById('fb-' + id);
+    fb.hidden = false;
+    fb.innerHTML = `<p class="${k === q.a ? 'ok' : 'no'}">${k === q.a ? 'Correct.' : 'Not quite.'} ${esc(q.w)}</p>`;
+    state.stats.total++; if (k === q.a) state.stats.correct++;
+    if (!state.stats.days.includes(today())) state.stats.days.push(today());
+    save();
+  }));
+}
+
+function openUnit(id) {
+  const u = UNITS.find((x) => x.id === id);
+  if (!u) return;
+  state.units = state.units || {};
+  state.units[u.id] = true; save();
+  const box = $('#unit-body');
+  box.innerHTML = `<div class="row-actions" style="margin:14px 0 0"><button class="mini" id="unit-back">All units</button></div>
+    <div class="hero"><span class="badge">Unit ${u.n} &middot; Semester ${u.semester}</span><h1>${esc(u.title)}</h1><p>${esc(u.lead)}</p></div>
+    <div class="card"><h4>Reading: ${esc(u.reading.title)}</h4>
+      <p class="muted">${u.reading.minutes} min &middot; written for this site</p>
+      <button class="mini" id="unit-read">Hear the text</button></div>
+    <div class="card passage">${u.reading.passage.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+    <div class="card"><h4>Comprehension</h4><div id="unit-reading-q"></div></div>
+    <div class="card"><h4>Vocabulary</h4>
+      <p class="muted">These ${u.vocab.length} words are in the Words deck and come back on the FSRS schedule.</p>
+      ${u.vocab.map((v) => `<div class="ex-row"><span class="en">${esc(v.w)} <span class="muted">(${esc(v.pos)})</span></span><span class="note">${esc(v.d)}<br><i>${esc(v.e)}</i></span><button class="mini" data-say="${esc(v.e)}">Listen</button></div>`).join('')}
+      <div class="row-actions" style="margin-top:12px"><button class="btn small" id="unit-words">Review words now</button></div></div>
+    ${lessonBlock(u.grammar, 'Grammar')}
+    ${lessonBlock(u.functions, 'Functions')}
+    <div class="card"><h4>Writing task</h4><p>${esc(u.writing.prompt)}</p>
+      <ul class="tips">${u.writing.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      <p class="muted">Useful language</p>
+      <p class="ex-en">${u.writing.useful.map(esc).join(' &middot; ')}</p>
+      <textarea id="unit-draft" rows="7" placeholder="Write your answer here. It stays in this browser."></textarea>
+      <p class="muted"><span id="unit-wc">0</span> words</p></div>
+    <div class="card"><h4>Practice: ${esc(u.title)}</h4><p class="muted">Answer, then read why.</p><div id="unit-quiz"></div></div>`;
+
+  $('#unit-back').addEventListener('click', () => go('units'));
+  $('#unit-read').addEventListener('click', () => speak(u.reading.passage.join(' '), 0.95));
+  $('#unit-words').addEventListener('click', () => go('words'));
+  box.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => speak(b.dataset.say)));
+
+  const qbox = $('#unit-reading-q');
+  qbox.innerHTML = u.reading.questions.map((q, i) => questionHTML(q, 'rq' + i)).join('');
+  wireQuestions(qbox, u.reading.questions, 'rq');
+
+  const pq = $('#unit-quiz');
+  pq.innerHTML = u.practice.map((q, i) => questionHTML(q, 'pq' + i)).join('');
+  wireQuestions(pq, u.practice, 'pq');
+
+  const draft = $('#unit-draft');
+  const key = 'bac-draft-' + u.id;
+  draft.value = localStorage.getItem(key) || '';
+  const count = () => { $('#unit-wc').textContent = draft.value.trim() ? draft.value.trim().split(/\s+/).length : 0; };
+  count();
+  draft.addEventListener('input', () => { localStorage.setItem(key, draft.value); count(); });
+
+  go('unit');
+  window.scrollTo(0, 0);
+}
+
+function startUnitQuiz(id) {
+  const u = UNITS.find((x) => x.id === id);
+  if (!u) return;
+  quizState = { items: shuffle(u.practice.concat(u.reading.questions)).slice(0, 10), i: 0, score: 0, answered: false };
+  go('practice');
+  renderQuiz();
 }
 
 /* ---------- exam ---------- */
@@ -368,7 +491,7 @@ function wireInstall() {
 function boot() {
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => go(t.dataset.view)));
   document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => go(b.dataset.goto)));
-  renderLessons(); renderListen(); renderSpeak(); startQuiz(); renderHome(); renderGames(); wireInstall();
+  renderLessons(); renderUnits(); renderListen(); renderSpeak(); startQuiz(); renderHome(); renderGames(); wireInstall();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   document.getElementById('year').textContent = new Date().getFullYear();
 }
@@ -387,8 +510,8 @@ function rfPickQuestion() {
     const order = shuffle(q.o.map((t, i) => ({ t, i })));
     return { prompt: q.q, opts: order.map((o) => o.t), ans: order.findIndex((o) => o.i === q.a), why: q.w };
   }
-  const v = VOCAB[Math.floor(Math.random() * VOCAB.length)];
-  const wrong = shuffle(VOCAB.filter((x) => x.w !== v.w)).slice(0, 3).map((x) => x.d);
+  const v = DECK[Math.floor(Math.random() * DECK.length)];
+  const wrong = shuffle(DECK.filter((x) => x.w !== v.w)).slice(0, 3).map((x) => x.d);
   const opts = shuffle([v.d, ...wrong]);
   return { prompt: 'What does "' + v.w + '" mean?', opts, ans: opts.indexOf(v.d), why: v.w + ': ' + v.d };
 }
