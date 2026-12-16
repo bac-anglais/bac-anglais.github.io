@@ -27,6 +27,9 @@ function arUnitWhy(id, i) {
   const m = (typeof AR_UNIT_WHY !== 'undefined') ? AR_UNIT_WHY[id] : null;
   return (m && m[i]) ? m[i] : '';
 }
+function arAudio(id) {
+  return (showAr() && typeof AR_AUDIO !== 'undefined' && AR_AUDIO[id]) ? AR_AUDIO[id] : '';
+}
 function arUnit(id) { return (typeof AR_UNITS !== 'undefined' && AR_UNITS[id]) ? AR_UNITS[id] : null; }
 function arLine(html) { return `<div class="ar-line">${html}</div>`; }
 function arExam(title, i) {
@@ -259,7 +262,7 @@ function answer(k) {
 function renderListen() {
   const box = $('#listen');
   box.innerHTML = LISTEN.map((l, i) => `<div class="card row"><div><p class="muted">Sentence ${i + 1}</p>
-    <p class="hidden-text" id="lt-${l.id}" hidden>${esc(l.text)}</p></div>
+    <p class="hidden-text" id="lt-${l.id}" hidden>${esc(l.text)}${arAudio(l.id) ? arLine(esc(arAudio(l.id))) : ''}</p></div>
     <div class="row-actions"><button class="btn small" data-play="${l.id}">Play</button>
     <button class="mini" data-slow="${l.id}">Slow</button>
     <button class="mini" data-show="${l.id}">Show text</button></div></div>`).join('');
@@ -287,7 +290,7 @@ function renderSpeak() {
   }
   box.innerHTML = `<p class="muted">Listen to the sentence, then say it. The browser listens and marks the words it heard.</p>` +
     SPEAK.map((s) => `<div class="card" id="sp-${s.id}">
-      <p class="target">${esc(s.text)}</p>
+      <p class="target">${esc(s.text)}</p>${arAudio(s.id) ? arLine(esc(arAudio(s.id))) : ''}
       <div class="row-actions"><button class="mini" data-model="${s.id}">Hear it</button>
       <button class="btn small" data-rec="${s.id}">Say it</button></div>
       <div class="result" id="res-${s.id}"></div></div>`).join('');
@@ -473,13 +476,13 @@ function unitAudioBlock(u) {
   const listen = a.listen.map((id) => {
     const item = LISTEN.find((x) => x.id === id);
     if (!item) return '';
-    return `<div class="ex-row"><span class="en">${esc(item.text)}</span>
+    return `<div class="ex-row"><span class="en">${esc(item.text)}${arAudio(id) ? arLine(esc(arAudio(id))) : ''}</span>
       <div class="row-actions"><button class="mini" data-play="${id}">Play</button><button class="mini" data-slow="${id}">Slow</button></div></div>`;
   }).join('');
   const speak = a.speak.map((id) => {
     const item = SPEAK.find((x) => x.id === id);
     if (!item) return '';
-    return `<div class="ex-row"><span class="en">${esc(item.text)}</span>
+    return `<div class="ex-row"><span class="en">${esc(item.text)}${arAudio(id) ? arLine(esc(arAudio(id))) : ''}</span>
       <div class="row-actions"><button class="mini" data-model="${id}">Hear it</button>${SR ? `<button class="btn small" data-rec="${id}">Say it</button>` : ''}</div></div>
       <div class="result" id="res-${id}"></div>`;
   }).join('');
