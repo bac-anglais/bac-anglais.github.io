@@ -17,6 +17,9 @@ function arGloss(w) { return (typeof AR_GLOSS !== 'undefined' && AR_GLOSS[w]) ? 
 function showAr() { return state.ar !== false; }
 function arUnit(id) { return (typeof AR_UNITS !== 'undefined' && AR_UNITS[id]) ? AR_UNITS[id] : null; }
 function arLine(html) { return `<div class="ar-line">${html}</div>`; }
+function arExam(title, i) {
+  return (typeof AR_EXAMS !== 'undefined' && AR_EXAMS[title] && AR_EXAMS[title][i]) ? AR_EXAMS[title][i] : '';
+}
 function applyTheme() {
   const dark = state.theme === 'dark';
   document.body.classList.toggle('dark', dark);
@@ -558,9 +561,9 @@ function renderExamPaper(ex, box, draftKey) {
   box.innerHTML = `<div class="card"><h4>${esc(ex.title)}</h4>
     <p class="muted">${ex.minutes} minutes - original practice, written for this site</p>
     <button class="mini" id="read-passage">Hear the passage</button></div>
-    <div class="card passage">${ex.passage.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+    <div class="card passage">${ex.passage.map((p, i) => `<p>${esc(p)}</p>${(showAr() && AR_EXAMS[ex.title] && AR_EXAMS[ex.title][i]) ? arLine(esc(AR_EXAMS[ex.title][i])) : ''}`).join('')}</div>
     <div class="card"><h4>Comprehension</h4><div id="exam-q"></div></div>
-    <div class="card"><h4>Writing</h4><p>${esc(ex.writing.prompt)}</p>
+    <div class="card writing"><h4>Writing</h4><p>${esc(ex.writing.prompt)}</p>${(showAr() && typeof AR_EXAM_PROMPTS !== 'undefined' && AR_EXAM_PROMPTS[ex.title]) ? arLine(esc(AR_EXAM_PROMPTS[ex.title])) : ''}
       <ul class="tips">${ex.writing.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       <textarea id="draft" rows="8" placeholder="Write your answer here. It stays in this browser."></textarea>
       <p class="muted"><span id="wc">0</span> words</p></div>`;
