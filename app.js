@@ -15,6 +15,13 @@ const DECK = (function () {
 
 function arGloss(w) { return (typeof AR_GLOSS !== 'undefined' && AR_GLOSS[w]) ? AR_GLOSS[w] : ''; }
 function showAr() { return state.ar !== false; }
+function arWhy(q) {
+  return (typeof AR_WHY !== 'undefined' && AR_WHY[q.q]) ? AR_WHY[q.q] : '';
+}
+function arUnitWhy(id, i) {
+  const m = (typeof AR_UNIT_WHY !== 'undefined') ? AR_UNIT_WHY[id] : null;
+  return (m && m[i]) ? m[i] : '';
+}
 function arUnit(id) { return (typeof AR_UNITS !== 'undefined' && AR_UNITS[id]) ? AR_UNITS[id] : null; }
 function arLine(html) { return `<div class="ar-line">${html}</div>`; }
 function arExam(title, i) {
@@ -235,7 +242,8 @@ function answer(k) {
   });
   const fb = $('#fb');
   fb.hidden = false;
-  fb.innerHTML = `<p class="${right ? 'ok' : 'no'}">${right ? 'Correct.' : 'Not quite.'} ${esc(q.w)}</p>
+  const arq2 = (showAr() && arWhy(q)) ? arLine(esc(arWhy(q))) : '';
+  fb.innerHTML = `<p class="${right ? 'ok' : 'no'}">${right ? 'Correct.' : 'Not quite.'} ${esc(q.w)}</p>` + arq2 + `
     <button class="btn" id="next-q">${quizState.i + 1 < quizState.items.length ? 'Next question' : 'See score'}</button>`;
   $('#next-q').addEventListener('click', () => { quizState.i++; renderQuiz(); });
 }
@@ -428,7 +436,7 @@ function questionHTML(q, id) {
     <div class="fb" id="fb-${id}" hidden></div></div>`;
 }
 
-function wireQuestions(container, list, prefix) {
+function wireQuestions(container, list, prefix, arList) {
   container.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
     const id = b.dataset.qid, k = parseInt(b.dataset.k, 10);
     const i = parseInt(id.slice(prefix.length), 10);
@@ -441,7 +449,8 @@ function wireQuestions(container, list, prefix) {
     });
     const fb = document.getElementById('fb-' + id);
     fb.hidden = false;
-    fb.innerHTML = `<p class="${k === q.a ? 'ok' : 'no'}">${k === q.a ? 'Correct.' : 'Not quite.'} ${esc(q.w)}</p>`;
+    const arq = (showAr() && arList && arList[i]) ? arLine(esc(arList[i])) : '';
+    fb.innerHTML = `<p class="${k === q.a ? 'ok' : 'no'}">${k === q.a ? 'Correct.' : 'Not quite.'} ${esc(q.w)}</p>` + arq;
     trackAnswer(q, k === q.a);
     state.stats.total++; if (k === q.a) state.stats.correct++;
     if (!state.stats.days.includes(today())) state.stats.days.push(today());
@@ -513,7 +522,7 @@ function openUnit(id) {
 
   const pq = $('#unit-quiz');
   pq.innerHTML = u.practice.map((q, i) => questionHTML(q, 'pq' + i)).join('');
-  wireQuestions(pq, u.practice, 'pq');
+  wireQuestions(pq, u.practice, 'pq', (typeof AR_UNIT_WHY !== 'undefined' && AR_UNIT_WHY[u.id]) ? AR_UNIT_WHY[u.id] : null);
 
   const draft = $('#unit-draft');
   const key = 'bac-draft-' + u.id;
