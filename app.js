@@ -15,9 +15,13 @@ const DECK = (function () {
 
 function arGloss(w) { return (typeof AR_GLOSS !== 'undefined' && AR_GLOSS[w]) ? AR_GLOSS[w] : ''; }
 function showAr() { return state.ar !== false; }
+function normQ(s) {
+  return String(s).toLowerCase().replace(/_+/g, ' blank ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
 function arWhy(q) {
-  if (q && q.arw) return q.arw;
-  return (typeof AR_WHY !== 'undefined' && AR_WHY[q.q]) ? AR_WHY[q.q] : '';
+  if (!q) return '';
+  if (typeof AR_WHY === 'undefined' || !AR_WHY) return '';
+  return AR_WHY[normQ(q.q)] || '';
 }
 function arUnitWhy(id, i) {
   const m = (typeof AR_UNIT_WHY !== 'undefined') ? AR_UNIT_WHY[id] : null;
@@ -151,12 +155,14 @@ function renderLessons() {
   units.forEach((unit) => {
     wrap.appendChild(el('h3', 'unit', unit));
     LESSONS.filter((l) => l.unit === unit).forEach((l) => {
-      const card = el('article', 'card lesson');
+      const cls = unit === 'Grammar' ? 'grammar' : (unit === 'Vocabulary' ? 'vocab' : (unit === 'Functions' ? 'functions' : 'practice'));
+      const card = el('article', 'card ' + cls);
       card.innerHTML =
         `<h4>${esc(l.title)}</h4><p class="muted">${l.minutes} min read</p>` +
         l.body.map((p) => `<p>${p}</p>`).join('') +
         `<div class="ex">${l.examples.map((e) => `<div class="ex-row"><span class="en">${esc(e.en)}</span><span class="note">${esc(e.note)}</span><button class="mini" data-say="${esc(e.en)}">Listen</button></div>`).join('')}</div>` +
-        `<p class="tip"><b>Tip:</b> ${esc(l.tip)}</p>`;
+        `<p class="tip"><b>Tip:</b> ${esc(l.tip)}</p>` +
+        ((showAr() && typeof AR_LESSONS !== 'undefined' && AR_LESSONS[l.id]) ? arLine(esc(AR_LESSONS[l.id])) : '');
       wrap.appendChild(card);
     });
   });
@@ -450,7 +456,8 @@ function wireQuestions(container, list, prefix, arList) {
     });
     const fb = document.getElementById('fb-' + id);
     fb.hidden = false;
-    const arq = (showAr() && arList && arList[i]) ? arLine(esc(arList[i])) : '';
+    const arText = (arList && arList[i]) ? arList[i] : arWhy(q);
+    const arq = (showAr() && arText) ? arLine(esc(arText)) : '';
     fb.innerHTML = `<p class="${k === q.a ? 'ok' : 'no'}">${k === q.a ? 'Correct.' : 'Not quite.'} ${esc(q.w)}</p>` + arq;
     trackAnswer(q, k === q.a);
     state.stats.total++; if (k === q.a) state.stats.correct++;
@@ -523,7 +530,7 @@ function openUnit(id) {
 
   const pq = $('#unit-quiz');
   pq.innerHTML = u.practice.map((q, i) => questionHTML(q, 'pq' + i)).join('');
-  wireQuestions(pq, u.practice, 'pq', (typeof AR_UNIT_WHY !== 'undefined' && AR_UNIT_WHY[u.id]) ? AR_UNIT_WHY[u.id] : null);
+  wireQuestions(pq, u.practice, 'pq');
 
   const draft = $('#unit-draft');
   const key = 'bac-draft-' + u.id;
