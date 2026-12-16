@@ -353,7 +353,8 @@ function lessonBlock(l, label) {
 }
 
 function questionHTML(q, id) {
-  return `<div class="examq"><p class="muted">${esc(q.u)}</p><p><b>${esc(q.q)}</b></p>
+  const label = q.u ? `<p class="muted">${esc(q.u)}</p>` : '';
+  return `<div class="examq">${label}<p><b>${esc(q.q)}</b></p>
     <div class="opts">${q.o.map((o, k) => `<button class="opt" data-qid="${id}" data-k="${k}">${esc(o)}</button>`).join('')}</div>
     <div class="fb" id="fb-${id}" hidden></div></div>`;
 }
