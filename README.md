@@ -7,14 +7,14 @@ No account, no server, no tracking. Progress is stored in the browser's own stor
 
 ## What is here
 
-- **Units** - the ten themes of the second year baccalaureate English syllabus, in the order they are taught: the gifts of youth, humour, formal/informal/non-formal education, sustainable development, women and power, cultural values, citizenship, international organisations, advances in science and technology, brain drain. Each unit has an original reading with comprehension questions, twelve vocabulary items that enter the spaced repetition deck, a grammar point, a language function, a writing task with useful language, and its own practice set.
+- **Units** - the ten themes of the second year baccalaureate English syllabus, in the order they are taught: the gifts of youth, humour, formal/informal/non-formal education, sustainable development, women and power, cultural values, citizenship, international organisations, advances in science and technology, brain drain. Each unit has an original reading with comprehension questions, twelve vocabulary items that enter the spaced repetition deck, a grammar point, a language function, listening and speaking sentences, a writing task with useful language, and its own practice set.
 - **Lessons** - short grammar, vocabulary and functions lessons, with every example readable aloud.
 - **Practice** - ten questions a set from a bank of about 140, corrected the moment you answer, with the reason.
 - **Listening** - the browser's speech synthesis reads each sentence; slow mode and text reveal.
 - **Speaking** - speech recognition compares what the student says with the target sentence.
 - **Words** - a deck of about 150 words scheduled with FSRS, the open-source spaced repetition algorithm.
 - **Games** - rapid fire and sentence builder, best score kept on the device.
-- **Exam practice** - one original reading and writing paper in the shape of the real test.
+- **Exam practice** - two original reading and writing papers in the shape of the real test, each with its own saved draft.
 - **Offline** - a service worker caches the shell and the app opens without a connection.
 
 All passages, exercises and the practice paper are written for this site. Nothing is copied
