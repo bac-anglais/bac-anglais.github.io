@@ -11,15 +11,25 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <style>
 :root{
+  color-scheme:light;
+  --bg:#faf7f2; --bg2:#f2ede4; --card:#ffffff; --line:#e5ded2;
+  --txt:#17212f; --muted:#5d6b7d; --brand:#2563eb; --brand2:#1b4bc4;
+  --warm:#e0703a; --warm2:#c2552a;
+  --ok:#1f9d63; --no:#d15348; --radius:18px;
+  --shadow:0 1px 2px rgba(23,33,47,.06), 0 6px 18px rgba(23,33,47,.05);
+}
+body.dark{
   color-scheme:dark;
   --bg:#0b1220; --bg2:#111b2e; --card:#141f33; --line:#243350;
   --txt:#e9eef7; --muted:#93a3bd; --brand:#3b7bf6; --brand2:#1e4fd0;
-  --ok:#38b980; --no:#e2685f; --radius:16px;
+  --warm:#f08a52; --warm2:#d96a33;
+  --ok:#38b980; --no:#e2685f;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  background:radial-gradient(1100px 520px at 50% -12%, #16233d 0%, var(--bg) 58%, #070c15 100%);
+  background:radial-gradient(1100px 520px at 50% -18%, #ffffff 0%, var(--bg) 55%, var(--bg2) 100%);
   color:var(--txt); min-height:100vh;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
@@ -92,6 +102,52 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:#
 .examq:first-child{border-top:0;padding-top:0}
 .examq:last-child{padding-bottom:0}
 .ar{display:inline-block;direction:rtl;unicode-bidi:isolate;background:#0f1930;border:1px solid var(--line);border-radius:8px;padding:1px 9px;color:#c3d2ea;font-size:15px;line-height:1.5}
+
+header{background:rgba(250,247,242,.9)}
+body.dark header{background:rgba(11,18,32,.86)}
+.tab{background:#fff;border:1px solid var(--line);color:var(--muted);padding:11px 16px;font-size:15px}
+body.dark .tab{background:#0f1930}
+.tab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.card{background:var(--card);box-shadow:var(--shadow);padding:20px;margin:16px 0;border:1px solid var(--line)}
+.card.reading{border-left:5px solid var(--brand)}
+.card.vocab{border-left:5px solid var(--ok)}
+.card.grammar{border-left:5px solid #d9a12b}
+.card.functions{border-left:5px solid #8250c8}
+.card.practice{border-left:5px solid #1f8f9d}
+.card.writing{border-left:5px solid var(--warm)}
+.card.listening{border-left:5px solid #3f8fd0}
+.card.speaking{border-left:5px solid #c04f8e}
+.card h4{font-size:18px}
+.opt{padding:15px 16px;font-size:16.5px;background:#fbf9f5;border:1px solid var(--line);border-radius:12px}
+body.dark .opt{background:#0f1930}
+.opt.right{border-color:var(--ok);background:rgba(31,157,99,.12)}
+.opt.wrong{border-color:var(--no);background:rgba(209,83,72,.1)}
+.btn{padding:14px 20px;font-size:16px}
+.mini{padding:9px 13px;font-size:14px;background:#fff;border:1px solid var(--line);color:#41506a}
+body.dark .mini{background:#152136;color:#b9c7de}
+.stat{background:#fbf9f5;border:1px solid var(--line);border-radius:14px;padding:14px}
+body.dark .stat{background:#0f1930}
+.stat b{font-size:24px}
+.tip{background:#fdf7ec;border:1px solid #f0e2c8;color:#6b5324}
+body.dark .tip{background:#0f1930;border-color:var(--line);color:var(--txt)}
+.ex-row{padding:10px 0;border-bottom:1px dashed #ece5da}
+body.dark .ex-row{border-bottom:1px dashed #22304a}
+textarea{background:#fbf9f5;border:1px solid var(--line);padding:14px;font-size:16px}
+body.dark textarea{background:#0f1930}
+.chip{background:#fff;border:1px solid var(--line);padding:12px 15px;font-size:16px}
+body.dark .chip{background:#0f1930}
+.answer-line{background:#fbf9f5}
+body.dark .answer-line{background:#0f1930}
+.unit-n{color:#8a7c6a}
+.badge{background:#fff4ea;border:1px solid #f3d9c5;color:#a3521f}
+body.dark .badge{background:#101a2c;border-color:var(--line);color:#9fb2d0}
+.ar-line{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;margin:6px 0 0;padding:10px 12px;background:#f6f2ea;border:1px solid #ece4d6;border-radius:12px;color:#3f4a5c;font-size:16px;line-height:1.9}
+body.dark .ar-line{background:#101a2c;border-color:var(--line);color:#c3d2ea}
+.ar-term{color:var(--warm2);font-weight:600}
+body.dark .ar-term{color:var(--warm)}
+#theme{padding:10px 13px;font-size:15px}
+footer{color:#8a8378}
+body.dark footer{color:#6c7c96}
 [hidden]{display:none !important}
 </style>
 </head>
@@ -100,6 +156,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:#
   <div class="head">
     <div class="brand"><img src="/icon.svg" alt=""> BAC Anglais</div>
     <div class="spacer"></div>
+    <button class="mini" id="theme" title="Light or dark">Dark</button>
     <button class="btn small" id="install" hidden>Install</button>
   </div>
   <nav class="tabs">

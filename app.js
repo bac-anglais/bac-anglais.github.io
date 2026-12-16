@@ -15,6 +15,14 @@ const DECK = (function () {
 
 function arGloss(w) { return (typeof AR_GLOSS !== 'undefined' && AR_GLOSS[w]) ? AR_GLOSS[w] : ''; }
 function showAr() { return state.ar !== false; }
+function arUnit(id) { return (typeof AR_UNITS !== 'undefined' && AR_UNITS[id]) ? AR_UNITS[id] : null; }
+function arLine(html) { return `<div class="ar-line">${html}</div>`; }
+function applyTheme() {
+  const dark = state.theme === 'dark';
+  document.body.classList.toggle('dark', dark);
+  const b = document.getElementById('theme');
+  if (b) b.textContent = dark ? 'Light' : 'Dark';
+}
 
 let state = load();
 
@@ -400,12 +408,14 @@ function renderUnits() {
   wrap.querySelectorAll('[data-practise]').forEach((b) => b.addEventListener('click', () => startUnitQuiz(b.dataset.practise)));
 }
 
-function lessonBlock(l, label) {
-  return `<div class="card lesson"><p class="unit">${label}</p><h4>${esc(l.title)}</h4>
+function lessonBlock(l, label, arHtml) {
+  const ar = (arHtml && showAr()) ? arLine(arHtml) : '';
+  const cls = label === 'Grammar' ? 'grammar' : (label === 'Functions' ? 'functions' : '');
+  return `<div class="card ${cls}"><p class="unit">${label}</p><h4>${esc(l.title)}</h4>
     <p class="muted">${l.minutes} min read</p>
     ${l.body.map((p) => `<p>${p}</p>`).join('')}
     <div class="ex">${l.examples.map((e) => `<div class="ex-row"><span class="en">${esc(e.en)}</span><span class="note">${esc(e.note)}</span><button class="mini" data-say="${esc(e.en)}">Listen</button></div>`).join('')}</div>
-    <p class="tip"><b>Tip:</b> ${esc(l.tip)}</p></div>`;
+    <p class="tip"><b>Tip:</b> ${esc(l.tip)}</p>${ar}</div>`;
 }
 
 function questionHTML(q, id) {
@@ -453,9 +463,9 @@ function unitAudioBlock(u) {
       <div class="row-actions"><button class="mini" data-model="${id}">Hear it</button>${SR ? `<button class="btn small" data-rec="${id}">Say it</button>` : ''}</div></div>
       <div class="result" id="res-${id}"></div>`;
   }).join('');
-  return `<div class="card"><h4>Listening for this unit</h4>
+  return `<div class="card listening"><h4>Listening for this unit</h4>
       <p class="muted">Play each sentence. Slow mode is for the first listening.</p>${listen}</div>
-    <div class="card"><h4>Speaking for this unit</h4>
+    <div class="card speaking"><h4>Speaking for this unit</h4>
       <p class="muted">Hear the sentence, then say it and see which words the browser recognised.</p>${speak}${SR ? '' : '<p class="muted">Pronunciation practice needs Chrome; the rest works here.</p>'}</div>`;
 }
 
@@ -464,28 +474,29 @@ function openUnit(id) {
   if (!u) return;
   state.units = state.units || {};
   state.units[u.id] = true; save();
+  const A = arUnit(u.id);
   const box = $('#unit-body');
   box.innerHTML = `<div class="row-actions" style="margin:14px 0 0"><button class="mini" id="unit-back">All units</button></div>
     <div class="hero"><span class="badge">Unit ${u.n} &middot; Semester ${u.semester}</span><h1>${esc(u.title)}</h1><p>${esc(u.lead)}</p></div>
-    <div class="card"><h4>Reading: ${esc(u.reading.title)}</h4>
+    <div class="card reading"><h4>Reading: ${esc(u.reading.title)}</h4>
       <p class="muted">${u.reading.minutes} min &middot; written for this site</p>
       <button class="mini" id="unit-read">Hear the text</button></div>
-    <div class="card passage">${u.reading.passage.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-    <div class="card"><h4>Comprehension</h4><div id="unit-reading-q"></div></div>
-    <div class="card"><h4>Vocabulary</h4>
+    <div class="card passage">${u.reading.passage.map((p, i) => `<p>${esc(p)}</p>${(showAr() && A && A.reading && A.reading[i]) ? arLine(esc(A.reading[i])) : ''}`).join('')}</div>
+    <div class="card reading"><h4>Comprehension</h4><div id="unit-reading-q"></div></div>
+    <div class="card vocab"><h4>Vocabulary</h4>
       <p class="muted">These ${u.vocab.length} words are in the Words deck and come back on the FSRS schedule. Arabic meaning: <button class="mini" id="unit-ar">${showAr() ? 'hide' : 'show'}</button></p>
       ${u.vocab.map((v) => `<div class="ex-row"><span class="en">${esc(v.w)} <span class="muted">(${esc(v.pos)})</span></span><span class="note">${esc(v.d)}${showAr() && arGloss(v.w) ? ` <span class="ar" dir="rtl">${esc(arGloss(v.w))}</span>` : ''}<br><i>${esc(v.e)}</i></span><button class="mini" data-say="${esc(v.e)}">Listen</button></div>`).join('')}
       <div class="row-actions" style="margin-top:12px"><button class="btn small" id="unit-words">Review words now</button></div></div>
-    ${lessonBlock(u.grammar, 'Grammar')}
-    ${lessonBlock(u.functions, 'Functions')}
+    ${lessonBlock(u.grammar, 'Grammar', A && A.grammar)}
+    ${lessonBlock(u.functions, 'Functions', A && A.functions)}
     ${unitAudioBlock(u)}
-    <div class="card"><h4>Writing task</h4><p>${esc(u.writing.prompt)}</p>
+    <div class="card writing"><h4>Writing task</h4><p>${esc(u.writing.prompt)}</p>
       <ul class="tips">${u.writing.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       <p class="muted">Useful language</p>
       <p class="ex-en">${u.writing.useful.map(esc).join(' &middot; ')}</p>
       <textarea id="unit-draft" rows="7" placeholder="Write your answer here. It stays in this browser."></textarea>
       <p class="muted"><span id="unit-wc">0</span> words</p></div>
-    <div class="card"><h4>Practice: ${esc(u.title)}</h4><p class="muted">Answer, then read why.</p><div id="unit-quiz"></div></div>`;
+    <div class="card practice"><h4>Practice: ${esc(u.title)}</h4><p class="muted">Answer, then read why.</p><div id="unit-quiz"></div></div>`;
 
   $('#unit-back').addEventListener('click', () => go('units'));
   $('#unit-read').addEventListener('click', () => speak(u.reading.passage.join(' '), 0.95));
@@ -601,6 +612,9 @@ function boot() {
   renderLessons(); renderUnits(); renderListen(); renderSpeak(); startQuiz(); renderHome(); renderGames(); wireInstall();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   document.getElementById('year').textContent = new Date().getFullYear();
+  applyTheme();
+  const tb = document.getElementById('theme');
+  if (tb) tb.addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; save(); applyTheme(); });
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
