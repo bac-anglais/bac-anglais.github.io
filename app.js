@@ -317,6 +317,16 @@ function nextWord() {
     });
     $('#nextint').textContent = 'Next review: Again ' + preview[0] + ', Hard ' + preview[1] + ', Good ' + preview[2] + ', Easy ' + preview[3];
     box.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => speak(b.dataset.say)));
+  box.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', () => {
+    const item = LISTEN.find((x) => x.id === b.dataset.play); if (item) speak(item.text);
+  }));
+  box.querySelectorAll('[data-slow]').forEach((b) => b.addEventListener('click', () => {
+    const item = LISTEN.find((x) => x.id === b.dataset.slow); if (item) speak(item.text, 0.7);
+  }));
+  box.querySelectorAll('[data-model]').forEach((b) => b.addEventListener('click', () => {
+    const item = SPEAK.find((x) => x.id === b.dataset.model); if (item) speak(item.text, 0.9);
+  }));
+  box.querySelectorAll('[data-rec]').forEach((b) => b.addEventListener('click', () => record(b.dataset.rec, b)));
   });
   box.querySelectorAll('.rate').forEach((b) => b.addEventListener('click', () => {
     state.v[v.w] = review(state.v[v.w], parseInt(b.dataset.g, 10));
@@ -329,8 +339,7 @@ function renderUnits() {
   const wrap = $('#unit-list');
   if (!wrap) return;
   const opened = state.units || {};
-  wrap.innerHTML = `<p class="muted">Ten units in the order they are taught. Each one has a reading with comprehension questions, a vocabulary set that goes into the Words deck, a grammar point, a function, a writing task and its own practice set.</p>` +
-    UNITS.map((u) => `<article class="card">
+  wrap.innerHTML = UNITS.map((u) => `<article class="card">
         <p class="unit-n">Unit ${u.n}<span class="sem">Semester ${u.semester}</span></p>
         <h4>${esc(u.title)}</h4>
         <p class="muted">${esc(u.lead)}</p>
@@ -379,6 +388,29 @@ function wireQuestions(container, list, prefix) {
   }));
 }
 
+
+function unitAudioBlock(u) {
+  const a = (typeof UNIT_AUDIO !== 'undefined') ? UNIT_AUDIO[u.id] : null;
+  if (!a) return '';
+  const listen = a.listen.map((id) => {
+    const item = LISTEN.find((x) => x.id === id);
+    if (!item) return '';
+    return `<div class="ex-row"><span class="en">${esc(item.text)}</span>
+      <div class="row-actions"><button class="mini" data-play="${id}">Play</button><button class="mini" data-slow="${id}">Slow</button></div></div>`;
+  }).join('');
+  const speak = a.speak.map((id) => {
+    const item = SPEAK.find((x) => x.id === id);
+    if (!item) return '';
+    return `<div class="ex-row"><span class="en">${esc(item.text)}</span>
+      <div class="row-actions"><button class="mini" data-model="${id}">Hear it</button>${SR ? `<button class="btn small" data-rec="${id}">Say it</button>` : ''}</div></div>
+      <div class="result" id="res-${id}"></div>`;
+  }).join('');
+  return `<div class="card"><h4>Listening for this unit</h4>
+      <p class="muted">Play each sentence. Slow mode is for the first listening.</p>${listen}</div>
+    <div class="card"><h4>Speaking for this unit</h4>
+      <p class="muted">Hear the sentence, then say it and see which words the browser recognised.</p>${speak}${SR ? '' : '<p class="muted">Pronunciation practice needs Chrome; the rest works here.</p>'}</div>`;
+}
+
 function openUnit(id) {
   const u = UNITS.find((x) => x.id === id);
   if (!u) return;
@@ -398,6 +430,7 @@ function openUnit(id) {
       <div class="row-actions" style="margin-top:12px"><button class="btn small" id="unit-words">Review words now</button></div></div>
     ${lessonBlock(u.grammar, 'Grammar')}
     ${lessonBlock(u.functions, 'Functions')}
+    ${unitAudioBlock(u)}
     <div class="card"><h4>Writing task</h4><p>${esc(u.writing.prompt)}</p>
       <ul class="tips">${u.writing.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       <p class="muted">Useful language</p>
@@ -439,9 +472,24 @@ function startUnitQuiz(id) {
 }
 
 /* ---------- exam ---------- */
+function examPapers() { return (typeof EXAM2 !== 'undefined' && EXAM2) ? [EXAM, EXAM2] : [EXAM]; }
+
 function renderExam() {
+  const papers = examPapers();
   const box = $('#exam');
-  const ex = EXAM;
+  if (papers.length < 2) { renderExamPaper(papers[0], box, 'bac-draft'); return; }
+  box.innerHTML = `<div class="card"><h4>Two papers</h4>
+      <p class="muted">Both are written for this site, in the shape of the national reading and writing test. Thirty-five minutes each.</p>
+      <div class="row-actions">${papers.map((p, i) => `<button class="btn small" data-paper="${i}">${esc(p.title)}</button>`).join('')}</div>
+    </div><div id="exam-paper"></div>`;
+  box.querySelectorAll('[data-paper]').forEach((b) => b.addEventListener('click', () => {
+    const i = parseInt(b.dataset.paper, 10);
+    renderExamPaper(papers[i], $('#exam-paper'), i === 0 ? 'bac-draft' : 'bac-draft-p' + (i + 1));
+    window.scrollTo(0, 0);
+  }));
+}
+
+function renderExamPaper(ex, box, draftKey) {
   box.innerHTML = `<div class="card"><h4>${esc(ex.title)}</h4>
     <p class="muted">${ex.minutes} minutes - original practice, written for this site</p>
     <button class="mini" id="read-passage">Hear the passage</button></div>
@@ -449,7 +497,7 @@ function renderExam() {
     <div class="card"><h4>Comprehension</h4><div id="exam-q"></div></div>
     <div class="card"><h4>Writing</h4><p>${esc(ex.writing.prompt)}</p>
       <ul class="tips">${ex.writing.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-      <textarea id="draft" rows="8" placeholder="Write your article here. It stays in this browser."></textarea>
+      <textarea id="draft" rows="8" placeholder="Write your answer here. It stays in this browser."></textarea>
       <p class="muted"><span id="wc">0</span> words</p></div>`;
   $('#read-passage').addEventListener('click', () => speak(ex.passage.join(' '), 0.95));
   const qbox = $('#exam-q');
@@ -466,12 +514,15 @@ function renderExam() {
     });
     const fb = document.getElementById('efb-' + i);
     fb.hidden = false; fb.innerHTML = `<p class="${k === q.a ? 'ok' : 'no'}">${esc(q.w)}</p>`;
+    state.stats.total++; if (k === q.a) state.stats.correct++;
+    if (!state.stats.days.includes(today())) state.stats.days.push(today());
+    save();
   }));
   const draft = $('#draft');
-  draft.value = localStorage.getItem('bac-draft') || '';
+  draft.value = localStorage.getItem(draftKey) || '';
   const count = () => { $('#wc').textContent = draft.value.trim() ? draft.value.trim().split(/\s+/).length : 0; };
   count();
-  draft.addEventListener('input', () => { localStorage.setItem('bac-draft', draft.value); count(); });
+  draft.addEventListener('input', () => { localStorage.setItem(draftKey, draft.value); count(); });
 }
 
 /* ---------- install + boot ---------- */

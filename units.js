@@ -954,3 +954,119 @@ QUIZ.push.apply(QUIZ, BANK);
   QUIZ.length = 0;
   Array.prototype.push.apply(QUIZ, out);
 })();
+
+/* Second practice paper, in the shape of the national exam: reading, comprehension, writing. */
+const EXAM2 = {
+  title:'Practice paper 2 - Reading and writing',
+  minutes:35,
+  passage:[
+    "In the south of Morocco, water has always been managed by agreement rather than by machinery. A khettara is a tunnel dug at a gentle slope that carries groundwater from the foot of a hill to the fields. Some of these tunnels are several kilometres long and more than five hundred years old. They were built and repaired by the families who used them, and the sharing of the water was fixed by custom, by turn, by hour, by field.",
+    "When pumps arrived, the agreement lost its force. A pump takes water when its owner decides, not when the turn arrives, and it can empty a shared source in a season. Many khettaras dried up, and the young people who might have repaired them moved to the cities. What disappeared was not only water but the habit of deciding together.",
+    "In a few villages, an association has tried to bring the system back. The work is unglamorous: clear a tunnel, repair a shaft, measure the flow, and write the turns on a board where everyone can read them. The money comes in small amounts, from members and from a regional grant. The first year produces no harvest. The second year produces a little water and a great deal of argument about who should have it.",
+    "That argument is the point. A community that can disagree about water and still write a rule is stronger than one that waits for a pipe. The old system worked because it was understood by everyone who depended on it, and because breaking the rule was visible to a neighbour.",
+    "None of this replaces modern supply. A village needs a clinic with running water and a school with taps. But a restored khettara does something a pipe cannot: it makes the resource visible, and it keeps the decision in the village."
+  ],
+  questions:[
+    { q:"What is a khettara?", o:["A modern pump","A tunnel that carries groundwater to the fields","A kind of well in a house","A dam built across a river"], a:1, w:"The first paragraph defines it as a tunnel dug at a gentle slope carrying groundwater." },
+    { q:"How was the water shared before pumps arrived?", o:["By auction","By custom, in turns fixed by hour and field","By the oldest farmer deciding","By the regional council"], a:1, w:"Sharing was fixed by custom, by turn, by hour, by field." },
+    { q:"Why did the old agreement lose its force?", o:["The tunnels were too old","A pump takes water when its owner decides, not when the turn arrives","The families moved away","The law changed"], a:1, w:"The second paragraph names the pump and the loss of the turn." },
+    { q:"According to the text, what disappeared besides the water?", o:["The houses","The habit of deciding together","The harvest","The school"], a:1, w:"The text says not only water but the habit of deciding together." },
+    { q:"What does the writer say about the second year of the project?", o:["It produces nothing","It produces a little water and a great deal of argument","It fails completely","It pays for itself"], a:1, w:"The third paragraph: a little water and a great deal of argument." },
+    { q:"Why does the writer call the argument the point?", o:["Arguments are unavoidable","A community that can disagree and still write a rule is stronger","It shows the project failed","It brings money"], a:1, w:"The fourth paragraph explains that a community able to disagree and write a rule is stronger." }
+  ],
+  writing:{
+    prompt:"Your regional newspaper is preparing a page on water in your area. Write an article (about 180 words) describing one water problem, explaining its causes, and proposing one solution that involves the people who use the water.",
+    tips:[
+      "Open with a concrete detail from a place you know, not with a general statement.",
+      "Explain one cause clearly before you propose anything.",
+      "Use the passive for facts and the active for what people do.",
+      "Name who would do what, and how the result would be visible.",
+      "Do not invent figures. Describe what can be seen."
+    ]
+  }
+};
+
+/* Listening and speaking sets tied to the units. */
+LISTEN.push(
+  { id:'l11', text:'The khettara carries water from the hill to the fields.' },
+  { id:'l12', text:'If the town had acted sooner, the river would have recovered.' },
+  { id:'l13', text:'She said she had already handed in the writing task.' },
+  { id:'l14', text:'Waste must be sorted before it is collected.' },
+  { id:'l15', text:'Would you mind explaining that point again?' },
+  { id:'l16', text:'By next June, the association will have repaired three tunnels.' },
+  { id:'l17', text:'Although the salary is higher abroad, he decided to return.' },
+  { id:'l18', text:'The report was written by a team from the region.' },
+  { id:'l19', text:'I wish I had taken the vocational course.' },
+  { id:'l20', text:'The agency is funded by member states, not by private donors.' }
+);
+
+SPEAK.push(
+  { id:'s11', text:'In my view, water should be managed by the people who use it.' },
+  { id:'s12', text:'The problem is that nobody reports the leaking pipe.' },
+  { id:'s13', text:'If I had known about the deadline, I would have applied.' },
+  { id:'s14', text:'The tunnel, which is five hundred years old, still works.' },
+  { id:'s15', text:'I am afraid I did not catch the last part of the question.' },
+  { id:'s16', text:'Although the work is hard, the result is visible.' },
+  { id:'s17', text:'By the end of the year, they will have finished the project.' },
+  { id:'s18', text:'Could you explain what the word means in this context?' },
+  { id:'s19', text:'A quota is not equality, but it can change what people consider normal.' },
+  { id:'s20', text:'The system works because everyone understands the rule.' }
+);
+
+/* Listening and speaking sentences for each unit. Ids are pushed into LISTEN and SPEAK
+   so the same players and the same speech recognition work inside a unit page. */
+const UNIT_AUDIO = {
+  u1: { listen:['Young people learn from each other at a speed no classroom can match.',
+                'By the time he was twenty, he had already changed direction twice.'],
+        speak:['One advantage of being young is the time to try again.',
+               'I wish I had taken the initiative earlier.'] },
+  u2: { listen:['The punchline depends on a double meaning that does not travel.',
+                'She told us she had never heard that joke before.'],
+        speak:['Humour works when the expectation is broken in a way that makes sense.',
+               'That may be funny, although it depends on who is listening.'] },
+  u3: { listen:['Students must not use their phones during the test.',
+                'You do not have to buy the book, it is online.'],
+        speak:['If I were you, I would ask about the evening classes.',
+               'Non-formal education is organised but it is not certified.'] },
+  u4: { listen:['Waste must be sorted before it is collected.',
+                'If the council had acted sooner, the river would have recovered.'],
+        speak:['The price of the bottle does not include who pays later.',
+               'I wish we had kept the old trees in the square.'] },
+  u5: { listen:['Had the law not changed, she would not have stood for the council.',
+                'Women are still under-represented in decision-making.'],
+        speak:['I am afraid the room was not cleaned before we arrived.',
+               'If only more women had been in the room.'] },
+  u6: { listen:['The festival, which takes place in May, attracts many visitors.',
+                'The rule belongs to a system, and a visitor who ignores it is misunderstood.'],
+        speak:['In my view, a language is part of a person identity.',
+               'That may be true, although the evidence is thin.'] },
+  u7: { listen:['He reported the broken street light on Monday.',
+                'Volunteering teaches patience, which no lesson can teach.'],
+        speak:['I am not sure whether the association meets on Saturday.',
+               'It is likely that more students will join this year.'] },
+  u8: { listen:['The agency asked whether the funding had been approved.',
+                'The officer told the volunteers to register at the gate.'],
+        speak:['A donor is a country or institution that provides funding.',
+               'I am sorry, I did not quite catch that.'] },
+  u9: { listen:['By next June, the clinic will have treated ten thousand patients.',
+                'The device measures humidity and sends the data every hour.'],
+        speak:['So, do you mean the tool changes what people are willing to learn?',
+               'In my view, the second effect matters more than the first.'] },
+  u10:{ listen:['Many nurses leave because of the working conditions.',
+                'Although the salary is higher abroad, he decided to return.'],
+        speak:['Migration is a trade-off, not a betrayal.',
+               'A realistic policy would be to organise the movement, not to stop it.'] }
+};
+
+Object.keys(UNIT_AUDIO).forEach(function (uid) {
+  UNIT_AUDIO[uid].listen.forEach(function (text, i) {
+    var id = 'lu' + uid.slice(1) + 'l' + (i + 1);
+    UNIT_AUDIO[uid].listen[i] = id;
+    LISTEN.push({ id: id, text: text });
+  });
+  UNIT_AUDIO[uid].speak.forEach(function (text, i) {
+    var id = 'su' + uid.slice(1) + 's' + (i + 1);
+    UNIT_AUDIO[uid].speak[i] = id;
+    SPEAK.push({ id: id, text: text });
+  });
+});
