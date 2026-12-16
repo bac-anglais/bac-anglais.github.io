@@ -13,6 +13,9 @@ const DECK = (function () {
 })();
 
 
+function arGloss(w) { return (typeof AR_GLOSS !== 'undefined' && AR_GLOSS[w]) ? AR_GLOSS[w] : ''; }
+function showAr() { return state.ar !== false; }
+
 let state = load();
 
 function load() {
@@ -116,6 +119,7 @@ function renderHome() {
     ['Words due now', due],
     ['Exercises answered', st.total],
     ['Correct so far', acc + '%'],
+    ['Mistakes to review', mistakeList().length],
     ['Days studied', st.days.length]
   ].map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
 }
@@ -140,6 +144,43 @@ function renderLessons() {
   wrap.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => speak(b.dataset.say)));
 }
 
+/* ---------- mistakes ---------- */
+function trackAnswer(q, right) {
+  state.miss = state.miss || {};
+  if (right) { if (state.miss[q.q]) delete state.miss[q.q]; return; }
+  const e = state.miss[q.q] || { n: 0, q: q };
+  e.n++; e.q = q;
+  state.miss[q.q] = e;
+}
+
+function mistakeList() {
+  const m = state.miss || {};
+  return Object.keys(m).map((k) => m[k]).filter((e) => e && e.q).sort((a, b) => b.n - a.n);
+}
+
+function renderMistakes() {
+  const all = mistakeList();
+  if (!all.length) return '';
+  const items = all.slice(0, 8);
+  return `<div class="card"><h4>Your mistakes (${all.length})</h4>
+    <p class="muted">Questions you answered wrongly. A question leaves this list once you answer it correctly. Most repeated first.</p>
+    ${items.map((e) => `<div class="examq"><p><b>${esc(e.q.q)}</b></p>
+      <p class="muted">Correct answer: <span class="ok">${esc(e.q.o[e.q.a])}</span> &middot; missed ${e.n} time${e.n === 1 ? '' : 's'}</p>
+      <p class="muted">${esc(e.q.w)}</p></div>`).join('')}
+    <div class="row-actions"><button class="btn small" id="drill-miss">Practise these again</button><button class="mini" id="clear-miss">Clear the list</button></div></div>`;
+}
+
+function wireMistakes() {
+  const d = document.getElementById('drill-miss');
+  if (d) d.addEventListener('click', () => {
+    const items = mistakeList().map((e) => e.q);
+    quizState = { items: shuffle(items).slice(0, 10), i: 0, score: 0, answered: false };
+    renderQuiz();
+  });
+  const c = document.getElementById('clear-miss');
+  if (c) c.addEventListener('click', () => { state.miss = {}; save(); renderQuiz(); });
+}
+
 /* ---------- practice ---------- */
 let quizState = { items: [], i: 0, score: 0, answered: false };
 
@@ -152,15 +193,17 @@ function renderQuiz() {
   const box = $('#quiz');
   const q = quizState.items[quizState.i];
   if (!q) {
-    box.innerHTML = `<div class="card"><h4>Session finished</h4><p>You scored <b>${quizState.score} / ${quizState.items.length}</b>.</p><button class="btn" id="again">Another set</button></div>`;
+    box.innerHTML = `<div class="card"><h4>Session finished</h4><p>You scored <b>${quizState.score} / ${quizState.items.length}</b>.</p><button class="btn" id="again">Another set</button></div>` + renderMistakes();
     $('#again').addEventListener('click', startQuiz);
+    wireMistakes();
     return;
   }
   quizState.answered = false;
-  box.innerHTML = `<div class="card"><p class="muted">${q.u} - question ${quizState.i + 1} of ${quizState.items.length}</p>
+  box.innerHTML = renderMistakes() + `<div class="card"><p class="muted">${q.u} - question ${quizState.i + 1} of ${quizState.items.length}</p>
     <h4>${esc(q.q)}</h4><div class="opts">${q.o.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>
     <div id="fb" class="fb" hidden></div></div>`;
   box.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => answer(parseInt(b.dataset.k, 10))));
+  wireMistakes();
 }
 
 function answer(k) {
@@ -168,6 +211,7 @@ function answer(k) {
   quizState.answered = true;
   const q = quizState.items[quizState.i];
   const right = k === q.a;
+  trackAnswer(q, right);
   state.stats.total++; if (right) state.stats.correct++;
   if (right) quizState.score++;
   if (!state.stats.days.includes(today())) state.stats.days.push(today());
@@ -282,8 +326,10 @@ function renderWords() {
       <div class="stat"><b>${learned}</b><span>in the schedule</span></div>
       <div class="stat"><b>${DECK.length}</b><span>words in the deck</span></div>
     </div><p class="muted">The scheduler is FSRS: it estimates when you would forget each word and brings it back just before that. Rate honestly, the timing depends on it.</p>
-    <button class="btn" id="start-words">${due ? 'Review now' : 'Nothing due - review anyway'}</button></div><div id="word-card"></div>`;
+    <button class="btn" id="start-words">${due ? 'Review now' : 'Nothing due - review anyway'}</button>
+    <p class="muted" style="margin-top:10px">Arabic meaning: <button class="mini" id="ar-toggle">${showAr() ? 'hide' : 'show'}</button></p></div><div id="word-card"></div>`;
   $('#start-words').addEventListener('click', () => { wordSession = true; nextWord(); });
+  $('#ar-toggle').addEventListener('click', () => { state.ar = !showAr(); save(); renderWords(); });
 }
 
 function nextWord() {
@@ -297,6 +343,7 @@ function nextWord() {
     <button class="btn" id="reveal">Show meaning</button>
     <div id="answer" hidden>
       <p class="def">${esc(v.d)}</p>
+      ${showAr() && arGloss(v.w) ? `<p><span class="ar" dir="rtl">${esc(arGloss(v.w))}</span></p>` : ''}
       <p class="ex-en">${esc(v.e)}</p>
       <div class="row-actions"><button class="mini" data-say="${esc(v.e)}">Hear the example</button></div>
       <p class="muted">How did that feel?</p>
@@ -382,6 +429,7 @@ function wireQuestions(container, list, prefix) {
     const fb = document.getElementById('fb-' + id);
     fb.hidden = false;
     fb.innerHTML = `<p class="${k === q.a ? 'ok' : 'no'}">${k === q.a ? 'Correct.' : 'Not quite.'} ${esc(q.w)}</p>`;
+    trackAnswer(q, k === q.a);
     state.stats.total++; if (k === q.a) state.stats.correct++;
     if (!state.stats.days.includes(today())) state.stats.days.push(today());
     save();
@@ -425,8 +473,8 @@ function openUnit(id) {
     <div class="card passage">${u.reading.passage.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
     <div class="card"><h4>Comprehension</h4><div id="unit-reading-q"></div></div>
     <div class="card"><h4>Vocabulary</h4>
-      <p class="muted">These ${u.vocab.length} words are in the Words deck and come back on the FSRS schedule.</p>
-      ${u.vocab.map((v) => `<div class="ex-row"><span class="en">${esc(v.w)} <span class="muted">(${esc(v.pos)})</span></span><span class="note">${esc(v.d)}<br><i>${esc(v.e)}</i></span><button class="mini" data-say="${esc(v.e)}">Listen</button></div>`).join('')}
+      <p class="muted">These ${u.vocab.length} words are in the Words deck and come back on the FSRS schedule. Arabic meaning: <button class="mini" id="unit-ar">${showAr() ? 'hide' : 'show'}</button></p>
+      ${u.vocab.map((v) => `<div class="ex-row"><span class="en">${esc(v.w)} <span class="muted">(${esc(v.pos)})</span></span><span class="note">${esc(v.d)}${showAr() && arGloss(v.w) ? ` <span class="ar" dir="rtl">${esc(arGloss(v.w))}</span>` : ''}<br><i>${esc(v.e)}</i></span><button class="mini" data-say="${esc(v.e)}">Listen</button></div>`).join('')}
       <div class="row-actions" style="margin-top:12px"><button class="btn small" id="unit-words">Review words now</button></div></div>
     ${lessonBlock(u.grammar, 'Grammar')}
     ${lessonBlock(u.functions, 'Functions')}
@@ -442,6 +490,7 @@ function openUnit(id) {
   $('#unit-back').addEventListener('click', () => go('units'));
   $('#unit-read').addEventListener('click', () => speak(u.reading.passage.join(' '), 0.95));
   $('#unit-words').addEventListener('click', () => go('words'));
+  $('#unit-ar').addEventListener('click', () => { state.ar = !showAr(); save(); openUnit(u.id); });
   box.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => speak(b.dataset.say)));
 
   const qbox = $('#unit-reading-q');
@@ -472,14 +521,19 @@ function startUnitQuiz(id) {
 }
 
 /* ---------- exam ---------- */
-function examPapers() { return (typeof EXAM2 !== 'undefined' && EXAM2) ? [EXAM, EXAM2] : [EXAM]; }
+function examPapers() {
+  const list = [EXAM];
+  if (typeof EXAM2 !== 'undefined' && EXAM2) list.push(EXAM2);
+  if (typeof EXAM3 !== 'undefined' && EXAM3) list.push(EXAM3);
+  return list;
+}
 
 function renderExam() {
   const papers = examPapers();
   const box = $('#exam');
   if (papers.length < 2) { renderExamPaper(papers[0], box, 'bac-draft'); return; }
-  box.innerHTML = `<div class="card"><h4>Two papers</h4>
-      <p class="muted">Both are written for this site, in the shape of the national reading and writing test. Thirty-five minutes each.</p>
+  box.innerHTML = `<div class="card"><h4>${papers.length} papers</h4>
+      <p class="muted">Each one is written for this site, in the shape of the national reading and writing test. Thirty-five minutes each, and your draft is kept per paper.</p>
       <div class="row-actions">${papers.map((p, i) => `<button class="btn small" data-paper="${i}">${esc(p.title)}</button>`).join('')}</div>
     </div><div id="exam-paper"></div>`;
   box.querySelectorAll('[data-paper]').forEach((b) => b.addEventListener('click', () => {
@@ -514,6 +568,7 @@ function renderExamPaper(ex, box, draftKey) {
     });
     const fb = document.getElementById('efb-' + i);
     fb.hidden = false; fb.innerHTML = `<p class="${k === q.a ? 'ok' : 'no'}">${esc(q.w)}</p>`;
+    trackAnswer(q, k === q.a);
     state.stats.total++; if (k === q.a) state.stats.correct++;
     if (!state.stats.days.includes(today())) state.stats.days.push(today());
     save();

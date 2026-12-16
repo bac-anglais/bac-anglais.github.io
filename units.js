@@ -1070,3 +1070,205 @@ Object.keys(UNIT_AUDIO).forEach(function (uid) {
     SPEAK.push({ id: id, text: text });
   });
 });
+
+/* The mistakes that cost marks in the national exam. Added to the Lessons tab. */
+LESSONS.push(
+  { id:'m1', unit:'Common mistakes', title:'I am agree, and other missing verbs', minutes:3,
+    body:[
+      'In English, a subject cannot be joined directly to an adjective that describes a reaction. You need the verb <b>be</b>: <i>I am agree</i> is wrong because <i>agree</i> is a verb, not an adjective.',
+      'So: <i>I agree with you.</i> Not <i>I am agree</i>. But <i>I am happy</i> and <i>I am tired</i> are correct, because <i>happy</i> and <i>tired</i> are adjectives.',
+      'The same mistake appears with <i>afraid, interested, married, used to</i>, which do need <b>be</b>, and with <i>agree, disagree, refuse, accept, decide</i>, which never do.'
+    ],
+    examples:[
+      { en:'I agree with the writer.', note:'agree is a verb: no am' },
+      { en:'I am afraid of failing the test.', note:'afraid is an adjective: be is needed' },
+      { en:'They refused to sign the form.', note:'refuse is a verb' }
+    ],
+    tip:'Ask: is the word an adjective or a verb? Only an adjective needs be in front of it.' },
+
+  { id:'m2', unit:'Common mistakes', title:'I have twenty years', minutes:3,
+    body:[
+      'Age uses the verb <b>be</b>, not <b>have</b>: <i>I am twenty years old.</i>',
+      'The same rule applies to hunger, thirst, cold and heat in English: <i>I am hungry, I am thirsty, I am cold.</i>',
+      'Use <b>have</b> for possession and for experiences: <i>I have a brother, I have a headache, I have been to Fes.</i>'
+    ],
+    examples:[
+      { en:'She is eighteen years old.', note:'age takes be' },
+      { en:'I am very hungry.', note:'states take be in English' },
+      { en:'He has a bad headache.', note:'have for a pain you carry' }
+    ],
+    tip:'Age, hunger, thirst, cold and heat are states in English, so they take be.' },
+
+  { id:'m3', unit:'Common mistakes', title:'Informations, advices, furnitures', minutes:3,
+    body:[
+      'Some nouns are uncountable in English and never take <b>-s</b>: <i>information, advice, furniture, news, luggage, homework, research, equipment</i>.',
+      'To count them, use a phrase: <i>a piece of information, two pieces of advice, an item of furniture</i>.',
+      'Remember that <i>news</i> looks plural but takes a singular verb: <i>The news is good.</i>'
+    ],
+    examples:[
+      { en:'She gave me two pieces of advice.', note:'not two advices' },
+      { en:'The information was useful.', note:'singular verb' },
+      { en:'The news is surprising.', note:'news takes a singular verb' }
+    ],
+    tip:'If you cannot say a number in front of it, it probably does not take an -s.' },
+
+  { id:'m4', unit:'Common mistakes', title:'Explain me, discuss about, married with', minutes:3,
+    body:[
+      'Some verbs take no preposition and no indirect object in English: <i>explain, describe, suggest, discuss, answer, enter, phone</i>.',
+      'So: <i>Explain the rule to me</i> (not explain me), <i>discuss the problem</i> (not discuss about the problem), <i>answer the question</i> (not answer to the question).',
+      'Some adjectives take a fixed preposition: <i>married to, depend on, interested in, good at, afraid of, different from</i>.'
+    ],
+    examples:[
+      { en:'Can you explain the exercise to me?', note:'explain something to somebody' },
+      { en:'We discussed the plan for an hour.', note:'no about after discuss' },
+      { en:'She is married to a teacher.', note:'married to, never married with' }
+    ],
+    tip:'Learn each verb with the words that follow it. The preposition is part of the word.' },
+
+  { id:'m5', unit:'Common mistakes', title:'Since, for, ago and during', minutes:3,
+    body:[
+      '<b>Since</b> marks a starting point: <i>since 2019, since Monday</i>.',
+      '<b>For</b> marks a length of time: <i>for three years, for two hours</i>.',
+      '<b>Ago</b> goes after the length and takes the past simple: <i>three years ago</i>.',
+      '<b>During</b> goes before a noun, not a number: <i>during the exam</i>, never <i>during three hours</i>.'
+    ],
+    examples:[
+      { en:'I have studied English for six years.', note:'length of time with present perfect' },
+      { en:'I started English six years ago.', note:'ago with past simple' },
+      { en:'The phone rang during the exam.', note:'during plus a noun' }
+    ],
+    tip:'Since needs a date, for needs a duration, ago needs a past tense.' },
+
+  { id:'m6', unit:'Common mistakes', title:'Actually, currently, and false friends', minutes:3,
+    body:[
+      '<b>Actually</b> means <i>in fact</i>, not <i>currently</i>. <i>Currently</i> means <i>at the moment</i>.',
+      'Other traps for French speakers: <b>assist</b> means help, not attend; <b>attend</b> means go to; <b>sensible</b> means reasonable, not sensitive; <b>library</b> is a place for books, <b>bookshop</b> is where you buy them.',
+      '<b>Eventually</b> means finally, not possibly. <b>Billion</b> in English is a thousand million.'
+    ],
+    examples:[
+      { en:'Actually, the exam is on Tuesday, not Monday.', note:'actually means in fact' },
+      { en:'She is currently working in Agadir.', note:'currently means at the moment' },
+      { en:'He attended the meeting.', note:'attend means be present at' }
+    ],
+    tip:'When a word looks like a French word, check it before you use it in writing.' },
+
+  { id:'m7', unit:'Common mistakes', title:'Word order in questions and reported speech', minutes:4,
+    body:[
+      'A direct question inverts the subject and the auxiliary: <i>Where does he live?</i>',
+      'A reported question does not: <i>He asked where he lived.</i> No <i>does</i>, no question mark.',
+      'The same rule applies to indirect questions: <i>Could you tell me where the office is?</i> Not <i>where is the office</i>.',
+      'Adverbs of frequency go before the main verb and after <b>be</b>: <i>She always arrives early. She is always late.</i>'
+    ],
+    examples:[
+      { en:'He asked me what time the train left.', note:'statement order' },
+      { en:'Do you know where the library is?', note:'indirect question, statement order' },
+      { en:'They usually study in the evening.', note:'frequency adverb before the verb' }
+    ],
+    tip:'Count the auxiliaries in a reported question. There should be none of the question kind.' },
+
+  { id:'m8', unit:'Common mistakes', title:'Linking words that lose marks', minutes:4,
+    body:[
+      '<b>Although</b> takes a clause; <b>despite</b> takes a noun or -ing. <i>Despite of</i> does not exist.',
+      '<b>However</b> and <b>therefore</b> are followed by a comma and a full sentence. They cannot join two clauses with a comma alone.',
+      '<b>In addition</b> adds, <b>moreover</b> adds more formally, <b>on the other hand</b> contrasts, <b>as a result</b> gives an effect.',
+      'Never open a sentence with <i>And</i> or <i>But</i> in an exam answer. Use <i>In addition</i> or <i>However</i>.'
+    ],
+    examples:[
+      { en:'Although the text is long, it is clear.', note:'clause after although' },
+      { en:'Despite the length of the text, it is clear.', note:'noun after despite' },
+      { en:'The plan is expensive. However, it is necessary.', note:'however plus a full sentence' }
+    ],
+    tip:'Look at the words after the gap before you choose the linker: clause or noun.' }
+);
+
+/* One-line Arabic gloss for each word, so a student can read the meaning in one glance.
+   The English definition stays the primary line; the gloss can be hidden. */
+const AR_GLOSS = {
+  'revise':'يُراجع', 'revision':'مُراجعة', 'essay':'مقال قصير', 'paragraph':'فقرة',
+  'summarise':'يُلخّص', 'highlight':'يُبرز', 'confidence':'ثقة بالنفس', 'fluent':'طليق اللسان',
+  'accurate':'دقيق', 'improve':'يُحسّن', 'improvement':'تحسّن', 'effort':'مجهود',
+  'deadline':'آخر أجل', 'hand in':'يُسلّم', 'task':'مهمة', 'instruction':'تعليمة',
+  'answer key':'مفتاح التصحيح', 'mistake':'خطأ', 'correct':'يُصحّح', 'pronounce':'ينطق',
+  'pronunciation':'نُطق', 'vocabulary':'مُفردات', 'collocation':'تلازم لفظي', 'synonym':'مُرادف',
+  'opposite':'عكس', 'context':'سياق', 'passage':'نصّ قصير', 'comprehension':'فهم المقروء',
+  'gap':'فراغ', 'option':'اختيار', 'evidence':'دليل', 'argument':'حُجّة',
+  'conclusion':'خاتمة', 'introduction':'مقدمة', 'coherent':'مُترابط', 'despite':'بالرغم من',
+
+  'ambition':'طموح', 'commitment':'التزام', 'curiosity':'فضول', 'resilience':'صمود',
+  'peer pressure':'ضغط الأقران', 'to volunteer':'يتطوّع', 'to take the initiative':'يُبادر',
+  'open-minded':'متفتّح الذهن', 'self-confidence':'ثقة في النفس', 'to burn out':'يُنهك نفسه',
+  'role model':'قدوة', 'determination':'عزيمة',
+
+  'joke':'نكتة', 'punchline':'نهاية الطُرفة', 'pun':'تلاعب لفظي', 'irony':'مفارقة',
+  'sarcasm':'تهكّم لاذع', 'to make fun of':'يسخر من', 'cartoonist':'رسّام كاريكاتير',
+  'to exaggerate':'يُبالغ', 'sense of humour':'حسّ الفكاهة', 'to take a joke':'يتقبّل المزاح',
+  'audience':'جمهور', 'self-deprecating':'يسخر من نفسه',
+
+  'curriculum':'منهاج', 'literacy':'محو الأمية', 'certificate':'شهادة',
+  'vocational training':'تكوين مهني', 'dropout':'منقطع عن الدراسة', 'to enrol':'يُسجّل',
+  'compulsory':'إجباري', 'syllabus':'برنامج المادة', 'to attend':'يحضر', 'assessment':'تقويم',
+  'self-taught':'عصامي', 'to catch up':'يستدرك ما فاته',
+
+  'sustainable':'مستدام', 'renewable energy':'طاقة متجددة', 'to pollute':'يُلوّث',
+  'waste':'نفايات', 'scarce':'شحيح', 'to recycle':'يُعيد التدوير', 'footprint':'أثر بيئي',
+  'trade-off':'مقايضة', 'irrigation':'سقي', 'biodiversity':'تنوّع بيولوجي',
+  'to preserve':'يصون', 'awareness':'وعي',
+
+  'equality':'مساواة', 'gender':'النوع الاجتماعي', 'representation':'تمثيلية',
+  'empowerment':'تمكين', 'quota':'حصة إلزامية', 'stereotype':'صورة نمطية',
+  'discrimination':'تمييز', 'household chores':'أشغال المنزل', 'to lead':'يقود',
+  'decision-making':'اتخاذ القرار', 'to promote':'يُرقّي', 'awareness campaign':'حملة تحسيسية',
+
+  'heritage':'تراث', 'custom':'عادة', 'values':'قيم', 'identity':'هوية',
+  'prejudice':'حكم مسبق', 'tolerance':'تسامح', 'to belong':'ينتمي',
+  'cultural exchange':'تبادل ثقافي', 'tradition':'تقليد', 'misunderstanding':'سوء فهم',
+
+  'citizen':'مواطن', 'duty':'واجب', 'right':'حق', 'association':'جمعية',
+  'to report':'يُبلّغ', 'civic':'مدني', 'solidarity':'تضامن', 'to participate':'يُشارك',
+  'public service':'مرفق عام', 'accountability':'مساءلة', 'to campaign':'يقود حملة',
+
+  'agency':'وكالة', 'donor':'ممول', 'funding':'تمويل', 'mandate':'تفويض',
+  'headquarters':'مقر رئيسي', 'humanitarian':'إنساني', 'to implement':'يُنفّذ',
+  'aid':'مساعدة', 'treaty':'معاهدة', 'member state':'دولة عضو', 'to coordinate':'يُنسّق',
+
+  'innovation':'ابتكار', 'device':'جهاز', 'breakthrough':'اكتشاف حاسم',
+  'artificial intelligence':'ذكاء اصطناعي', 'automation':'أتمتة', 'digital divide':'فجوة رقمية',
+  'to upgrade':'يُحدّث', 'reliable':'موثوق', 'to replace':'يستبدل', 'data':'معطيات',
+  'privacy':'خصوصية', 'efficiency':'نجاعة',
+
+  'brain drain':'هجرة الأدمغة', 'migration':'هجرة', 'remittances':'تحويلات مالية',
+  'skilled worker':'عامل مؤهّل', 'diaspora':'جالية في الخارج', 'to emigrate':'يُهاجر من بلده',
+  'to immigrate':'يُهاجر إلى بلد آخر', 'shortage':'خصاص', 'incentive':'حافز',
+  'to retain':'يُحافظ على', 'qualification':'مؤهّل'
+};
+
+/* Third practice paper. */
+const EXAM3 = {
+  title:'Practice paper 3 - Reading and writing',
+  minutes:35,
+  passage:[
+    "The library in the old quarter opens at four in the afternoon because that is when the volunteer who holds the key finishes work. It has two rooms, a ceiling fan, and about nine hundred books, most of them donated. On a good day thirty children pass through it. On a bad day, four.",
+    "The association that runs it was created by five former students of the same primary school. They had no money and no plan beyond the first month. What they had was a habit: they had all used a similar room when they were ten, and they remembered the man who ran it. None of them could name his qualifications. All of them could name what he did on a Tuesday.",
+    "Running a library is mostly administration that nobody photographs. Books have to be stamped, listed, repaired, and sometimes recovered from a house where they have lived for a year. A rota has to be written and rewritten when someone finds a job. The association has learned to keep the rules short: three books at a time, two weeks, no pen in the reading room.",
+    "The results are hard to measure and easy to see. A girl who came at seven to look at the pictures now helps younger children find books. Two of the volunteers passed the baccalaureate and stayed. Attendance rises in the two weeks before the school exams and collapses in the summer, which the association has stopped treating as a failure and started treating as a season.",
+    "The lesson is not that volunteering replaces a public library. It is that a service survives when the people who use it also run it, and that the smallest version of a good idea, repeated every Tuesday for eleven years, is worth more than a large version that opens once and closes."
+  ],
+  questions:[
+    { q:"Why does the library open at four in the afternoon?", o:["Because children are at school in the morning","Because the volunteer with the key finishes work then","Because the building is used for something else","Because the books arrive late"], a:1, w:"The first paragraph gives the volunteer's working hours as the reason." },
+    { q:"What did the five founders have in common?", o:["Money for books","A habit: each had used a similar room as a child","A university degree in librarianship","A grant from the ministry"], a:1, w:"They had all used a similar room when they were ten." },
+    { q:"According to the text, what is most of the work?", o:["Reading to children","Administration that nobody photographs","Raising money abroad","Buying new books"], a:1, w:"The third paragraph: stamping, listing, repairing, recovering books, and the rota." },
+    { q:"What does the writer say about measuring the results?", o:["They are easy to measure","They are hard to measure and easy to see","They cannot be seen at all","They are measured by the ministry"], a:1, w:"The fourth paragraph says the results are hard to measure and easy to see." },
+    { q:"How does the association now treat the summer collapse in attendance?", o:["As a failure of the project","As a season","As a reason to close","As proof that children do not read"], a:1, w:"They stopped treating it as a failure and started treating it as a season." },
+    { q:"What is the lesson the writer draws?", o:["Volunteering replaces public libraries","A service survives when its users also run it","Small projects never work","Large projects are always better"], a:1, w:"The last paragraph: a service survives when the people who use it also run it." }
+  ],
+  writing:{
+    prompt:"Your school magazine wants an article on a small local project that works. Write the article (about 180 words): describe the project, explain why it works, and say what your school could learn from it.",
+    tips:[
+      "Start with one concrete detail: a time, a place, a number you can see.",
+      "Describe the project in two sentences, no more.",
+      "Explain why it works: who runs it, what rule keeps it simple.",
+      "Give one honest difficulty.",
+      "End with what the school could copy, in one sentence."
+    ]
+  }
+};
